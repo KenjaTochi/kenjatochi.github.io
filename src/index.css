@@ -7,6 +7,33 @@
   --color-secondary: #26a69a;
   --color-surface: #f7f9f9;
   --color-ink: #222222;
+  --color-accent: #00696c;
+  --color-card: #ffffff;
+  --color-raised: #ffffff;
+  --color-field: #ffffff;
+  --color-body: #444444;
+  --color-muted: #555555;
+  --color-nav: #333333;
+  --color-footer: #26a69a;
+}
+
+/* Class-based dark theme; index.html sets the initial class before first paint. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light keeps the original palette; dark overrides the same semantic tokens. */
+.dark {
+  --color-primary: #0b7f80;
+  --color-secondary: #2bb8ae;
+  --color-surface: #0b1414;
+  --color-ink: #f0f7f6;
+  --color-accent: #5cc9c1;
+  --color-card: #142020;
+  --color-raised: #1b2c2c;
+  --color-field: #0f1a1a;
+  --color-body: #c6d7d5;
+  --color-muted: #9fb8b5;
+  --color-nav: #d7e5e3;
+  --color-footer: #0e3b39;
 }
 
 /* Mirrors the original max-width: 768px media query (inclusive of 768px). */
@@ -25,14 +52,22 @@
     -webkit-tap-highlight-color: revert;
   }
 
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
   body {
     display: flex;
     min-height: 100vh;
     flex-direction: column;
     overflow-x: hidden;
     margin: 0;
-    background-color: #f7f9f9;
-    color: #26a69a;
+    background-color: var(--color-surface);
+    color: var(--color-secondary);
     font-family: "Poppins", sans-serif;
     font-size: 0.938rem;
   }
@@ -63,7 +98,12 @@
 
   input,
   textarea {
-    background-color: #fff;
+    background-color: var(--color-field);
+  }
+
+  .dark input,
+  .dark textarea {
+    color: var(--color-ink);
   }
 
   /* Preflight sets replaced elements to vertical-align: middle; the original relied on the default. */
@@ -78,5 +118,9 @@
   ::placeholder {
     color: revert;
     opacity: revert;
+  }
+
+  .dark ::placeholder {
+    color: #8fa9a6;
   }
 }
