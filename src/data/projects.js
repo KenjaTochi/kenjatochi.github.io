@@ -1,3 +1,4 @@
+// Set `link` to a project URL (live demo, repo, etc.) to make that card clickable.
 export const projects = [
   {
     title: 'Portfolio Website',
@@ -5,6 +6,7 @@ export const projects = [
     description: 'Personal site showcasing projects, and contact info.',
     image: 'images/portfoliowebsite.jpg',
     alt: 'Portfolio Website',
+    link: 'https://github.com/KenjaTochi/kenjatochi.github.io',
   },
   {
     title: 'Arms Race',
@@ -12,6 +14,7 @@ export const projects = [
     description: '2D Smash-style fighter with UI systems and playable maps.',
     image: 'images/armsrace.png',
     alt: 'Arms Race Game',
+    link: 'https://github.com/KenjaTochi/Arms-Race',
   },
   {
     title: 'DustBlade',
@@ -19,6 +22,7 @@ export const projects = [
     description: 'Top-down survival game featuring enemy AI and leveling.',
     image: 'images/dustblade.png',
     alt: 'DustBlade Game',
+    link: 'https://www.youtube.com/watch?v=0ZTXZ6Ei6yI&list',
   },
   {
     title: 'Shopping Website',
@@ -26,6 +30,7 @@ export const projects = [
     description: 'Node.js storefront with search, filters, and shopping cart.',
     image: 'images/shoppingwebsite.png',
     alt: 'Shopping Website',
+    link: 'https://github.com/KenjaTochi/Shopping-Website-Demo',
   },
   {
     title: 'Cox 3D Prints',
@@ -33,6 +38,7 @@ export const projects = [
     description: 'Designed Blender models and printed custom school projects.',
     image: 'images/3dprinter.jpg',
     alt: '3D Printing Projects',
+    link: 'https://cox3dprints.com/',
   },
   {
     title: 'Drone Flying',
@@ -40,5 +46,6 @@ export const projects = [
     description: 'Recreational flying focused on aerial photography practice.',
     image: 'images/drone.png',
     alt: 'Drone Flying',
+    link: '',
   },
 ]
