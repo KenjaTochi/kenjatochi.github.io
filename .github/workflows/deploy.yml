@@ -33,8 +33,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Add 404 fallback
-        run: cp dist/index.html dist/404.html
+      - name: Add route fallbacks
+        run: |
+          cp dist/index.html dist/404.html
+          mkdir -p dist/quotes
+          cp dist/index.html dist/quotes/index.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

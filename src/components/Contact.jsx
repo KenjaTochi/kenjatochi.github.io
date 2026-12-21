@@ -112,7 +112,7 @@ const Contact = () => {
             type="submit"
             className="button ml-auto block shrink-0 grow basis-12.5 cursor-pointer appearance-auto border-0 text-[0.938rem] outline-none md:text-[1rem]"
           >
-            Send
+            Submit
           </button>
         </form>
 
