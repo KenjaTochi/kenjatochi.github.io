@@ -36,8 +36,10 @@ jobs:
       - name: Add route fallbacks
         run: |
           cp dist/index.html dist/404.html
-          mkdir -p dist/quotes
-          cp dist/index.html dist/quotes/index.html
+          for route in about projects contact resume quotes; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

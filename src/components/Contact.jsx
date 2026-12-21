@@ -22,7 +22,7 @@ const socialLinks = [
 const inputClasses =
   'mb-8 w-full rounded-lg border-[1.5px] border-solid border-secondary bg-field p-4 text-[0.938rem] font-semibold outline-none md:text-[1rem]'
 
-const Contact = () => {
+const Contact = ({ title = 'Contact Me', intro = '' }) => {
   const [showStatus, setShowStatus] = useState(false)
   const statusTimeout = useRef(null)
 
@@ -59,7 +59,13 @@ const Contact = () => {
 
   return (
     <section id="contact" className={sectionClasses}>
-      <SectionTitle>Contact Me</SectionTitle>
+      <SectionTitle>{title}</SectionTitle>
+
+      {intro && (
+        <p className="mx-auto mb-8 max-w-175 px-4 text-center leading-[1.6] text-body">
+          {intro}
+        </p>
+      )}
 
       <div className="flex flex-row justify-center md:self-end md:pb-10">
         {socialLinks.map(({ href, label, icon }) => (

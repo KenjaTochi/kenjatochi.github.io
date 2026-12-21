@@ -1,11 +1,17 @@
 import Navbar from './components/Navbar.jsx'
 import Home from './components/Home.jsx'
 import About from './components/About.jsx'
+import AboutPage from './components/AboutPage.jsx'
 import Projects from './components/Projects.jsx'
+import ProjectsPage from './components/ProjectsPage.jsx'
 import Contact from './components/Contact.jsx'
+import ContactPage from './components/ContactPage.jsx'
 import Quotes from './components/Quotes.jsx'
+import Resume from './components/Resume.jsx'
 import NotFound from './components/NotFound.jsx'
 import Footer from './components/Footer.jsx'
+
+const pageRoutes = ['about', 'projects', 'contact', 'quotes', 'resume']
 
 const getPage = () => {
   const { pathname } = window.location
@@ -14,13 +20,14 @@ const getPage = () => {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/'
 
   if (pathname === base || pathname === `${base}index.html`) return 'home'
-  if (
-    normalizedPath === `${basePath}/quotes` ||
-    pathname === `${base}quotes/index.html`
-  ) {
-    return 'quotes'
-  }
-  return 'not-found'
+
+  return (
+    pageRoutes.find(
+      (route) =>
+        normalizedPath === `${basePath}/${route}` ||
+        pathname === `${base}${route}/index.html`,
+    ) ?? 'not-found'
+  )
 }
 
 const App = () => {
@@ -29,7 +36,7 @@ const App = () => {
 
   return (
     <>
-      <Navbar isHome={isHome} />
+      <Navbar page={page} />
 
       <main className="mx-auto my-20 max-w-275 rounded-[20px] bg-card px-15 py-10 shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] mobile:mx-2.5 mobile:my-17.5 mobile:px-5 mobile:py-6.25">
         {isHome && (
@@ -40,7 +47,11 @@ const App = () => {
             <Contact />
           </>
         )}
+        {page === 'about' && <AboutPage />}
+        {page === 'projects' && <ProjectsPage />}
+        {page === 'contact' && <ContactPage />}
         {page === 'quotes' && <Quotes />}
+        {page === 'resume' && <Resume />}
         {page === 'not-found' && <NotFound />}
       </main>
 

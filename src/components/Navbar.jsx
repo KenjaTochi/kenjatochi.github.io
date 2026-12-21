@@ -1,22 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
 import ThemeToggle from './ThemeToggle.jsx'
 
-const navItems = [
-  { href: '#top', section: 'home', label: 'Home' },
-  { href: '#about', section: 'about', label: 'About' },
-  { href: '#mywork', section: 'mywork', label: 'Projects' },
-  { href: '#contact', section: 'contact', label: 'Contact' },
+const mainNavItems = [
+  { page: 'home', path: '', section: 'home', label: 'Home' },
+  { page: 'about', path: 'about', section: 'about', label: 'About' },
+  { page: 'projects', path: 'projects', section: 'mywork', label: 'Projects' },
+  { page: 'contact', path: 'contact', section: 'contact', label: 'Contact' },
+]
+
+const secretNavItems = [
+  { page: 'home', path: '', label: 'Home' },
+  { page: 'quotes', path: 'quotes', label: 'Quotes' },
+  { page: 'resume', path: 'resume', label: 'Resume' },
 ]
 
 const activeUnderline =
   "after:absolute after:left-0 after:top-8 after:h-[0.18rem] after:w-full after:bg-accent after:content-['']"
+
+const activePageClasses = 'button -mx-3 inline-block px-3 py-1.5'
 
 const COMPACT_QUERY = '(max-width: 699px)'
 
 const iconButtonClasses =
   'flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[1.8rem] leading-none text-nav transition-colors duration-300 hover:text-accent'
 
-const Navbar = ({ isHome = true }) => {
+const Navbar = ({ page = 'home' }) => {
+  const isHome = page === 'home'
+  const isSecret = page === 'quotes' || page === 'resume'
+  const navItems = isSecret ? secretNavItems : mainNavItems
+  const brand = isSecret ? "You shouldn't be here!" : 'Welcome!'
+
   const [activeSection, setActiveSection] = useState('home')
   const [isCompact, setIsCompact] = useState(
     () => window.matchMedia(COMPACT_QUERY).matches,
@@ -26,6 +39,22 @@ const Navbar = ({ isHome = true }) => {
   const closeButtonRef = useRef(null)
   const wasMenuOpen = useRef(false)
   const base = import.meta.env.BASE_URL
+
+  const getHref = (item) => {
+    if (item.page === 'home' && isHome) return '#top'
+    return `${base}${item.path}`
+  }
+
+  const isActivePage = (item) => !isHome && item.page === page
+
+  const getLinkClasses = (item) => {
+    if (isActivePage(item)) return activePageClasses
+
+    const isActiveSection = isHome && item.section === activeSection
+    return `relative text-nav transition-all duration-300 ease-[ease] hover:text-accent ${
+      isActiveSection ? `active ${activeUnderline}` : ''
+    }`
+  }
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(COMPACT_QUERY)
@@ -76,8 +105,8 @@ const Navbar = ({ isHome = true }) => {
   useEffect(() => {
     if (!isHome) return
 
-    // Full-page navigations from other routes (404, /quotes) arrive with a
-    // hash before React renders the sections; scroll once they exist.
+    // Full-page navigations can arrive with a hash before React renders the
+    // sections; scroll once they exist.
     const hash = window.location.hash.slice(1)
     if (hash) document.getElementById(hash)?.scrollIntoView()
 
@@ -125,8 +154,15 @@ const Navbar = ({ isHome = true }) => {
         >
           {isCompact ? (
             <>
-              <a href={base} className="justify-self-start text-secondary">
-                Welcome!
+              <a
+                href={base}
+                className={`justify-self-start text-secondary ${
+                  isSecret
+                    ? 'text-[clamp(0.65rem,3.2vw,0.938rem)]'
+                    : ''
+                }`}
+              >
+                {brand}
               </a>
               <div className="flex justify-center">
                 {!menuOpen && <ThemeToggle />}
@@ -146,27 +182,24 @@ const Navbar = ({ isHome = true }) => {
           ) : (
             <>
               <a href={base} className="text-secondary">
-                Welcome!
+                {brand}
               </a>
 
               <div id="nav-menu">
-                <ul className="flex">
-                  {navItems.map((item) => {
-                    const isActive = isHome && item.section === activeSection
-
-                    return (
-                      <li key={item.href} className="mb-0 ml-12">
-                        <a
-                          href={isHome ? item.href : `${base}${item.href}`}
-                          className={`relative text-nav transition-all duration-300 ease-[ease] hover:text-accent ${
-                            isActive ? `active ${activeUnderline}` : ''
-                          }`}
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    )
-                  })}
+                <ul className="flex items-center">
+                  {navItems.map((item) => (
+                    <li key={item.page} className="mb-0 ml-12">
+                      <a
+                        href={getHref(item)}
+                        aria-current={
+                          isActivePage(item) ? 'page' : undefined
+                        }
+                        className={getLinkClasses(item)}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
                   <li className="mb-0 ml-12 flex items-center">
                     <ThemeToggle />
                   </li>
@@ -214,23 +247,18 @@ const Navbar = ({ isHome = true }) => {
               </a>
 
               <ul className="flex flex-col items-center gap-10 text-[1.25rem]">
-                {navItems.map((item) => {
-                  const isActive = isHome && item.section === activeSection
-
-                  return (
-                    <li key={item.href}>
-                      <a
-                        href={isHome ? item.href : `${base}${item.href}`}
-                        onClick={() => setMenuOpen(false)}
-                        className={`relative text-nav transition-all duration-300 ease-[ease] hover:text-accent ${
-                          isActive ? `active ${activeUnderline}` : ''
-                        }`}
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  )
-                })}
+                {navItems.map((item) => (
+                  <li key={item.page}>
+                    <a
+                      href={getHref(item)}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={isActivePage(item) ? 'page' : undefined}
+                      className={getLinkClasses(item)}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </nav>
