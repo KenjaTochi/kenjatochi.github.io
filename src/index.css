@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+  --color-primary: #00696c;
+  --color-secondary: #26a69a;
+  --color-surface: #f7f9f9;
+  --color-ink: #222222;
+}
+
+/* Mirrors the original max-width: 768px media query (inclusive of 768px). */
+@custom-variant mobile (@media (max-width: 768px));
+
+@layer base {
+  /*
+   * Tailwind's preflight sets line-height: 1.5 on <html>. The original site
+   * used the browser default ("normal"), so restore that here.
+   */
+  html {
+    line-height: normal;
+    overflow-x: hidden;
+    tab-size: revert;
+    -webkit-text-size-adjust: revert;
+    -webkit-tap-highlight-color: revert;
+  }
+
+  body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    overflow-x: hidden;
+    margin: 0;
+    background-color: #f7f9f9;
+    color: #26a69a;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.938rem;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1rem;
+    }
+  }
+
+  #root {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  /*
+   * The original stylesheet never changed the font, colour or resize
+   * behaviour of form controls, so they used the browser defaults.
+   * Preflight forces them to inherit; roll those properties back.
+   */
+  input,
+  textarea,
+  button {
+    font-family: revert;
+    color: revert;
+  }
+
+  input,
+  textarea {
+    background-color: #fff;
+  }
+
+  /* Preflight sets replaced elements to vertical-align: middle; the original relied on the default. */
+  img {
+    vertical-align: revert;
+  }
+
+  textarea {
+    resize: revert;
+  }
+
+  ::placeholder {
+    color: revert;
+    opacity: revert;
+  }
+}
