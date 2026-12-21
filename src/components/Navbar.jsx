@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import ThemeToggle from './ThemeToggle.jsx'
 
 const navItems = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#mywork', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#top', section: 'home', label: 'Home' },
+  { href: '#about', section: 'about', label: 'About' },
+  { href: '#mywork', section: 'mywork', label: 'Projects' },
+  { href: '#contact', section: 'contact', label: 'Contact' },
 ]
 
 const activeUnderline =
@@ -18,17 +18,19 @@ const Navbar = ({ isHome = true }) => {
   useEffect(() => {
     if (!isHome) return
 
-    const sections = document.querySelectorAll('section')
+    const sections = Array.from(document.querySelectorAll('section'))
+    if (!sections.length) return
+
+    // Use the home section's offset as the trigger line near the top of the
+    // viewport so short or overlapping sections still activate consistently.
+    const triggerOffset = sections[0].offsetTop
 
     const handleScroll = () => {
-      let current = ''
-      const middle = window.scrollY + window.innerHeight / 2
+      const scrollPosition = window.scrollY + triggerOffset
+      let current = sections[0].id
 
       sections.forEach((section) => {
-        const top = section.offsetTop
-        const bottom = top + section.offsetHeight
-
-        if (middle >= top && middle <= bottom) {
+        if (section.offsetTop <= scrollPosition) {
           current = section.id
         }
       })
@@ -36,8 +38,13 @@ const Navbar = ({ isHome = true }) => {
       setActiveSection(current)
     }
 
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
   }, [isHome])
 
   return (
@@ -50,7 +57,7 @@ const Navbar = ({ isHome = true }) => {
         <div className="mobile:w-full" id="nav-menu">
           <ul className="flex mobile:flex-wrap mobile:justify-center mobile:gap-6">
             {navItems.map((item) => {
-              const isActive = item.href.includes(activeSection)
+              const isActive = item.section === activeSection
 
               return (
                 <li key={item.href} className="mb-0 ml-12 max-md:ml-0">
