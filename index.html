@@ -4,7 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Portfolio Website</title>
-    <link rel="icon" type="image/jpg" href="/images/portfolio.jpg" />
+    <script>
+      // Apply the saved or device theme before first paint to avoid a flash.
+      ;(() => {
+        const root = document.documentElement
+        let theme
+        try {
+          const saved = localStorage.getItem('theme')
+          if (saved === 'light' || saved === 'dark') theme = saved
+        } catch {}
+        if (!theme) {
+          const mq = (query) =>
+            typeof window.matchMedia === 'function'
+              ? window.matchMedia(query)
+              : null
+          const dark = mq('(prefers-color-scheme: dark)')
+          const light = mq('(prefers-color-scheme: light)')
+          theme = dark && dark.matches ? 'dark' : light && light.matches ? 'light' : 'dark'
+        }
+        root.classList.toggle('dark', theme === 'dark')
+      })()
+    </script>
+    <link rel="icon" type="image/jpeg" href="/images/favicon.jpg" />
     <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css" rel="stylesheet" />
   </head>
   <body>

@@ -20,7 +20,7 @@ const socialLinks = [
 ]
 
 const inputClasses =
-  'mb-8 w-full rounded-[0.5rem] border-[1.5px] border-solid border-secondary bg-white p-4 text-[0.938rem] font-semibold outline-none md:text-[1rem]'
+  'mb-8 w-full rounded-[0.5rem] border-[1.5px] border-solid border-secondary bg-field p-4 text-[0.938rem] font-semibold outline-none md:text-[1rem]'
 
 const Contact = () => {
   const [showStatus, setShowStatus] = useState(false)
@@ -69,7 +69,7 @@ const Contact = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="mb-4 text-[1.5rem] text-secondary hover:text-primary md:mr-8"
+            className="mb-4 text-[1.5rem] text-secondary hover:text-accent md:mr-8"
           >
             <i className={icon} aria-hidden="true"></i>
           </a>
@@ -110,7 +110,7 @@ const Contact = () => {
 
           <button
             type="submit"
-            className="ml-auto block shrink-0 grow basis-[50px] cursor-pointer appearance-auto rounded-[50px] border-0 bg-primary px-8 py-[14px] text-[0.938rem] text-white outline-none transition-all duration-300 ease-[ease] hover:-translate-y-[3px] hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] md:text-[1rem]"
+            className="ml-auto block shrink-0 grow basis-[50px] cursor-pointer appearance-auto rounded-[50px] border-0 bg-primary px-8 py-[14px] text-[0.938rem] text-white outline-none transition-all duration-300 ease-[ease] hover:-translate-y-[3px] hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_15px_30px_rgba(0,0,0,0.35)] md:text-[1rem]"
           >
             Send
           </button>
@@ -118,7 +118,7 @@ const Contact = () => {
 
         <p
           id="form-status"
-          className={`mt-[15px] font-semibold text-primary ${
+          className={`mt-[15px] font-semibold text-accent ${
             showStatus ? 'block' : 'hidden'
           }`}
         >

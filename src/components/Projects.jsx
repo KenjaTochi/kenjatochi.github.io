@@ -2,26 +2,31 @@ import { projects } from '../data/projects.js'
 import SectionTitle, { sectionClasses } from './SectionTitle.jsx'
 
 const cardClasses =
-  'block overflow-hidden rounded-[16px] bg-white shadow-[0_10px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-[ease] hover:-translate-y-[6px]'
+  'block overflow-hidden rounded-[16px] bg-raised shadow-[0_10px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-[ease] hover:-translate-y-[6px] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
 
 const ProjectCard = ({ project }) => {
   const link = project.link?.trim()
 
   const content = (
     <>
-      <img
-        src={project.image}
-        alt={project.alt}
-        className="h-[180px] w-full object-cover"
-      />
+      <picture className="contents">
+        {project.imageAvif && (
+          <source srcSet={project.imageAvif} type="image/avif" />
+        )}
+        <img
+          src={project.image}
+          alt={project.alt}
+          className="h-[180px] w-full object-cover"
+        />
+      </picture>
       <div className="p-4 text-center">
-        <h3 className="mb-2 mt-[1em] text-[1.17em] font-bold text-primary">
+        <h3 className="mb-2 mt-[1em] text-[1.17em] font-bold text-accent">
           {project.title}{' '}
           <span className="ml-2 text-[0.85rem] italic opacity-75">
             {project.year}
           </span>
         </h3>
-        <p className="text-[0.9rem] text-[#555]">{project.description}</p>
+        <p className="text-[0.9rem] text-muted">{project.description}</p>
       </div>
     </>
   )

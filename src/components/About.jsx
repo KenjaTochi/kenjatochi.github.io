@@ -5,7 +5,7 @@ const About = () => (
     <SectionTitle>About</SectionTitle>
 
     <div className="mx-auto grid w-full max-w-[700px] grid-cols-[100%] gap-x-8 px-4 md:max-w-[800px]">
-      <p className="text-justify leading-[1.6] text-[#444]">
+      <p className="text-justify leading-[1.6] text-body">
         Hi, I’m a Computer Science major who enjoys exploring emerging
         technologies and building practical solutions to real-world problems.
         I’m especially interested in combining technical skills with
