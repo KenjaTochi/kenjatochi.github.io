@@ -21,7 +21,7 @@ const NotFound = () => (
       </a>
     </div>
 
-    <div className="relative flex items-center justify-center before:absolute before:z-0 before:h-[280px] before:w-[280px] before:rounded-[50%] before:bg-primary before:content-[''] mobile:before:h-[200px] mobile:before:w-[200px]">
+    <div className="relative flex items-center justify-center before:absolute before:z-0 before:h-70 before:w-70 before:rounded-[50%] before:bg-primary before:content-[''] mobile:before:h-50 mobile:before:w-50">
       <picture className="contents">
         <source
           srcSet={assetPath('images/portfolio.avif')}
@@ -30,7 +30,7 @@ const NotFound = () => (
         <img
           src={assetPath('images/portfolio.webp')}
           alt="Ethan Cox"
-          className="relative z-[1] h-[240px] w-[240px] rounded-[50%] object-cover transition-[transform] duration-300 ease-[ease] hover:[transform:scale(1.15)]"
+          className="relative z-1 h-60 w-60 rounded-[50%] object-cover transition-[transform] duration-300 ease-[ease] hover:transform-[scale(1.15)]"
         />
       </picture>
     </div>

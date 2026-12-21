@@ -20,7 +20,7 @@ const socialLinks = [
 ]
 
 const inputClasses =
-  'mb-8 w-full rounded-[0.5rem] border-[1.5px] border-solid border-secondary bg-field p-4 text-[0.938rem] font-semibold outline-none md:text-[1rem]'
+  'mb-8 w-full rounded-lg border-[1.5px] border-solid border-secondary bg-field p-4 text-[0.938rem] font-semibold outline-none md:text-[1rem]'
 
 const Contact = () => {
   const [showStatus, setShowStatus] = useState(false)
@@ -76,13 +76,13 @@ const Contact = () => {
         ))}
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1024px] grid-cols-[100%] gap-x-8 px-4 md:justify-items-center">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-[100%] gap-x-8 px-4 md:justify-items-center">
         <form
           action="https://formspree.io/f/maqdobll"
           method="POST"
           id="contact-form"
           onSubmit={handleSubmit}
-          className="flex w-full flex-wrap md:w-[360px]"
+          className="flex w-full flex-wrap md:w-90"
         >
           <input
             type="text"
@@ -110,7 +110,7 @@ const Contact = () => {
 
           <button
             type="submit"
-            className="button ml-auto block shrink-0 grow basis-[50px] cursor-pointer appearance-auto border-0 text-[0.938rem] outline-none md:text-[1rem]"
+            className="button ml-auto block shrink-0 grow basis-12.5 cursor-pointer appearance-auto border-0 text-[0.938rem] outline-none md:text-[1rem]"
           >
             Send
           </button>
@@ -118,7 +118,7 @@ const Contact = () => {
 
         <p
           id="form-status"
-          className={`mt-[15px] font-semibold text-accent ${
+          className={`mt-3.75 font-semibold text-accent ${
             showStatus ? 'block' : 'hidden'
           }`}
         >

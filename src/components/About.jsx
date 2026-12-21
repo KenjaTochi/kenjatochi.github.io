@@ -1,10 +1,10 @@
 import SectionTitle, { sectionClasses } from './SectionTitle.jsx'
 
 const About = () => (
-  <section id="about" className={`-mt-[6%] ${sectionClasses}`}>
+  <section id="about" className={`mt-[-6%] ${sectionClasses}`}>
     <SectionTitle>About</SectionTitle>
 
-    <div className="mx-auto grid w-full max-w-[700px] grid-cols-[100%] gap-x-8 px-4 md:max-w-[800px]">
+    <div className="mx-auto grid w-full max-w-175 grid-cols-[100%] gap-x-8 px-4 md:max-w-200">
       <p className="text-justify leading-[1.6] text-body">
         Hi, I’m a Computer Science major who enjoys exploring emerging
         technologies and building practical solutions to real-world problems.
@@ -16,6 +16,7 @@ const About = () => (
       <p className="mt-5 text-justify italic opacity-80">
         “Sometimes you don’t know when you’re taking the first step through a
         door until you’re already inside.”
+        <br />
         <br />
         — Ann Voskamp
       </p>
