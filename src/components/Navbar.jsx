@@ -18,6 +18,11 @@ const Navbar = ({ isHome = true }) => {
   useEffect(() => {
     if (!isHome) return
 
+    // Full-page navigations from other routes (404, /quotes) arrive with a
+    // hash before React renders the sections; scroll once they exist.
+    const hash = window.location.hash.slice(1)
+    if (hash) document.getElementById(hash)?.scrollIntoView()
+
     const sections = Array.from(document.querySelectorAll('section'))
     if (!sections.length) return
 
@@ -57,7 +62,7 @@ const Navbar = ({ isHome = true }) => {
         <div className="mobile:w-full" id="nav-menu">
           <ul className="flex mobile:flex-wrap mobile:justify-center mobile:gap-6">
             {navItems.map((item) => {
-              const isActive = item.section === activeSection
+              const isActive = isHome && item.section === activeSection
 
               return (
                 <li key={item.href} className="mb-0 ml-12 max-md:ml-0">

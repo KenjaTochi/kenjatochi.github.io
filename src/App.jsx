@@ -3,33 +3,45 @@ import Home from './components/Home.jsx'
 import About from './components/About.jsx'
 import Projects from './components/Projects.jsx'
 import Contact from './components/Contact.jsx'
+import Quotes from './components/Quotes.jsx'
 import NotFound from './components/NotFound.jsx'
 import Footer from './components/Footer.jsx'
 
-const isHomePage = () => {
+const getPage = () => {
   const { pathname } = window.location
   const base = import.meta.env.BASE_URL
-  return pathname === base || pathname === `${base}index.html`
+  const basePath = base.replace(/\/$/, '')
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+
+  if (pathname === base || pathname === `${base}index.html`) return 'home'
+  if (
+    normalizedPath === `${basePath}/quotes` ||
+    pathname === `${base}quotes/index.html`
+  ) {
+    return 'quotes'
+  }
+  return 'not-found'
 }
 
 const App = () => {
-  const isHome = isHomePage()
+  const page = getPage()
+  const isHome = page === 'home'
 
   return (
     <>
       <Navbar isHome={isHome} />
 
       <main className="mx-auto my-20 max-w-275 rounded-[20px] bg-card px-15 py-10 shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] mobile:mx-2.5 mobile:my-17.5 mobile:px-5 mobile:py-6.25">
-        {isHome ? (
+        {isHome && (
           <>
             <Home />
             <About />
             <Projects />
             <Contact />
           </>
-        ) : (
-          <NotFound />
         )}
+        {page === 'quotes' && <Quotes />}
+        {page === 'not-found' && <NotFound />}
       </main>
 
       <Footer />
