@@ -1,3 +1,5 @@
+import { assetPath } from '../utils/assetPath.js'
+
 const Home = () => (
   <section
     id="home"
@@ -17,9 +19,12 @@ const Home = () => (
 
     <div className="relative flex items-center justify-center before:absolute before:z-0 before:h-[280px] before:w-[280px] before:rounded-[50%] before:bg-primary before:content-[''] mobile:before:h-[200px] mobile:before:w-[200px]">
       <picture className="contents">
-        <source srcSet="images/portfolio.avif" type="image/avif" />
+        <source
+          srcSet={assetPath('images/portfolio.avif')}
+          type="image/avif"
+        />
         <img
-          src="images/portfolio.webp"
+          src={assetPath('images/portfolio.webp')}
           alt="Ethan Cox"
           className="relative z-[1] h-[240px] w-[240px] rounded-[50%] object-cover transition-[transform] duration-300 ease-[ease] hover:[transform:scale(1.15)]"
         />

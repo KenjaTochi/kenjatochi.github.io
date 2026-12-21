@@ -1,4 +1,5 @@
 import { projects } from '../data/projects.js'
+import { assetPath } from '../utils/assetPath.js'
 import SectionTitle, { sectionClasses } from './SectionTitle.jsx'
 
 const cardClasses =
@@ -11,10 +12,10 @@ const ProjectCard = ({ project }) => {
     <>
       <picture className="contents">
         {project.imageAvif && (
-          <source srcSet={project.imageAvif} type="image/avif" />
+          <source srcSet={assetPath(project.imageAvif)} type="image/avif" />
         )}
         <img
-          src={project.image}
+          src={assetPath(project.image)}
           alt={project.alt}
           className="h-[180px] w-full object-cover"
         />
