@@ -41,9 +41,9 @@ const Navbar = ({ isHome = true }) => {
   }, [isHome])
 
   return (
-    <header className="fixed left-0 top-0 z-[100] w-full bg-card shadow-[0_5px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_5px_20px_rgba(0,0,0,0.35)]">
-      <nav className="mx-auto flex h-12 w-full max-w-[1024px] grid-cols-[100%] items-center justify-between gap-x-8 px-4 font-semibold mobile:h-auto mobile:flex-col mobile:px-0 mobile:py-[10px] md:max-w-[1100px]">
-        <a href={isHome ? '#' : base} className="text-secondary">
+    <header className="fixed left-0 top-0 z-100 w-full bg-card shadow-[0_5px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_5px_20px_rgba(0,0,0,0.35)]">
+      <nav className="mx-auto flex h-12 w-full max-w-5xl items-center justify-between gap-x-8 px-4 font-semibold mobile:h-auto mobile:flex-col mobile:px-0 mobile:py-2.5 md:max-w-275">
+        <a href={base} className="text-secondary">
           Welcome!
         </a>
 
@@ -56,7 +56,7 @@ const Navbar = ({ isHome = true }) => {
                 <li key={item.href} className="mb-0 ml-12 max-md:ml-0">
                   <a
                     href={isHome ? item.href : `${base}${item.href}`}
-                    className={`nav__link relative text-nav hover:text-accent hover:transition-all hover:duration-300 hover:ease-[ease] ${
+                    className={`relative text-nav transition-all duration-300 ease-[ease] hover:text-accent ${
                       isActive ? `active ${activeUnderline}` : ''
                     }`}
                   >

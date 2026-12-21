@@ -3,7 +3,7 @@ import { assetPath } from '../utils/assetPath.js'
 import SectionTitle, { sectionClasses } from './SectionTitle.jsx'
 
 const cardClasses =
-  'project-card block overflow-hidden rounded-[16px] bg-raised shadow-[0_10px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-[ease] hover:-translate-y-[6px] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
+  'project-card block overflow-hidden rounded-2xl bg-raised shadow-[0_10px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-[ease] hover:-translate-y-1.5 dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
 
 const ProjectCard = ({ project }) => {
   const link = project.link?.trim()
@@ -17,7 +17,7 @@ const ProjectCard = ({ project }) => {
         <img
           src={assetPath(project.image)}
           alt={project.alt}
-          className="h-[180px] w-full object-cover"
+          className="h-45 w-full object-cover"
         />
       </picture>
       <div className="p-4 text-center">
@@ -52,7 +52,7 @@ const Projects = () => (
   <section id="mywork" className={sectionClasses}>
     <SectionTitle>Projects</SectionTitle>
 
-    <div className="mx-auto grid w-full max-w-[1024px] grid-cols-3 gap-8 px-4 max-md:grid-cols-1 md:grid-rows-2">
+    <div className="mx-auto grid w-full max-w-5xl grid-cols-3 gap-8 px-4 max-md:grid-cols-1 md:grid-rows-2">
       {projects.map((project) => (
         <ProjectCard key={project.title} project={project} />
       ))}
