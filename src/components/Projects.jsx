@@ -2,7 +2,7 @@ import { projects } from '../data/projects.js'
 import SectionTitle, { sectionClasses } from './SectionTitle.jsx'
 
 const cardClasses =
-  'block overflow-hidden rounded-[16px] bg-raised shadow-[0_10px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-[ease] hover:-translate-y-[6px] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
+  'project-card block overflow-hidden rounded-[16px] bg-raised shadow-[0_10px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-[ease] hover:-translate-y-[6px] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
 
 const ProjectCard = ({ project }) => {
   const link = project.link?.trim()

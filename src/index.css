@@ -1,39 +1,62 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
 @import "tailwindcss";
 
-@theme {
-  --font-poppins: "Poppins", sans-serif;
-  --color-primary: #00696c;
-  --color-secondary: #26a69a;
-  --color-surface: #f7f9f9;
-  --color-ink: #222222;
-  --color-accent: #00696c;
-  --color-card: #ffffff;
-  --color-raised: #ffffff;
-  --color-field: #ffffff;
-  --color-body: #444444;
-  --color-muted: #555555;
-  --color-nav: #333333;
-  --color-footer: #26a69a;
+/*
+ * Global color palette. Change the tokens here to recolor the whole site;
+ * the Tailwind utilities below (bg-primary, text-accent, ...) all read them.
+ * Light mode keeps the original palette, while .dark overrides the same roles.
+ */
+:root {
+  color-scheme: light;
+  --theme-primary: #00696c;
+  --theme-secondary: #26a69a;
+  --theme-surface: #f7f9f9;
+  --theme-card: #ffffff;
+  --theme-ink: #222222;
+  --theme-body: #444444;
+  --theme-muted: #555555;
+  --theme-nav: #333333;
+
+  /* Roles that reuse a base color in light mode. */
+  --theme-accent: var(--theme-primary);
+  --theme-raised: var(--theme-card);
+  --theme-field: var(--theme-card);
+  --theme-footer: var(--theme-secondary);
 }
 
 /* Class-based dark theme; index.html sets the initial class before first paint. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Light keeps the original palette; dark overrides the same semantic tokens. */
 .dark {
-  --color-primary: #0b7f80;
-  --color-secondary: #2bb8ae;
-  --color-surface: #0b1414;
-  --color-ink: #f0f7f6;
-  --color-accent: #5cc9c1;
-  --color-card: #142020;
-  --color-raised: #1b2c2c;
-  --color-field: #0f1a1a;
-  --color-body: #c6d7d5;
-  --color-muted: #9fb8b5;
-  --color-nav: #d7e5e3;
-  --color-footer: #0e3b39;
+  color-scheme: dark;
+  --theme-primary: #0b7f80;
+  --theme-secondary: #2bb8ae;
+  --theme-surface: #0b1414;
+  --theme-card: #142020;
+  --theme-ink: #f0f7f6;
+  --theme-body: #c6d7d5;
+  --theme-muted: #9fb8b5;
+  --theme-nav: #d7e5e3;
+  --theme-accent: #5cc9c1;
+  --theme-raised: #1b2c2c;
+  --theme-field: #0f1a1a;
+  --theme-footer: #0e3b39;
+}
+
+@theme inline {
+  --font-poppins: "Poppins", sans-serif;
+  --color-primary: var(--theme-primary);
+  --color-secondary: var(--theme-secondary);
+  --color-surface: var(--theme-surface);
+  --color-ink: var(--theme-ink);
+  --color-accent: var(--theme-accent);
+  --color-card: var(--theme-card);
+  --color-raised: var(--theme-raised);
+  --color-field: var(--theme-field);
+  --color-body: var(--theme-body);
+  --color-muted: var(--theme-muted);
+  --color-nav: var(--theme-nav);
+  --color-footer: var(--theme-footer);
 }
 
 /* Mirrors the original max-width: 768px media query (inclusive of 768px). */
@@ -52,22 +75,14 @@
     -webkit-tap-highlight-color: revert;
   }
 
-  :root {
-    color-scheme: light;
-  }
-
-  :root.dark {
-    color-scheme: dark;
-  }
-
   body {
     display: flex;
     min-height: 100vh;
     flex-direction: column;
     overflow-x: hidden;
     margin: 0;
-    background-color: var(--color-surface);
-    color: var(--color-secondary);
+    background-color: var(--theme-surface);
+    color: var(--theme-secondary);
     font-family: "Poppins", sans-serif;
     font-size: 0.938rem;
   }
@@ -98,12 +113,12 @@
 
   input,
   textarea {
-    background-color: var(--color-field);
+    background-color: var(--theme-field);
   }
 
   .dark input,
   .dark textarea {
-    color: var(--color-ink);
+    color: var(--theme-ink);
   }
 
   /* Preflight sets replaced elements to vertical-align: middle; the original relied on the default. */
@@ -122,5 +137,32 @@
 
   .dark ::placeholder {
     color: #8fa9a6;
+  }
+}
+
+@layer components {
+  /* Shared primary button/link style for current and future pages. */
+  .button {
+    border-radius: 50px;
+    background-color: var(--theme-primary);
+    padding: 14px 32px;
+    color: #ffffff;
+    transition: all 0.3s ease;
+  }
+
+  .button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark .button:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Dotted highlight around project cards on hover and keyboard focus. */
+  .project-card:hover,
+  .project-card:focus-visible {
+    outline: 2px dotted var(--theme-accent);
+    outline-offset: 4px;
   }
 }

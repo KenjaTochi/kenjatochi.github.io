@@ -10,10 +10,7 @@ const Home = () => (
         <span className="text-accent">Professional Portfolio</span>
       </h1>
 
-      <a
-        href="#contact"
-        className="grow shrink-0 basis-[50px] rounded-[50px] bg-primary px-8 py-[14px] text-white transition-all duration-300 ease-[ease] hover:-translate-y-[3px] hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_15px_30px_rgba(0,0,0,0.35)]"
-      >
+      <a href="#contact" className="button grow shrink-0 basis-[50px]">
         Contact Me
       </a>
     </div>

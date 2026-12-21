@@ -110,7 +110,7 @@ const Contact = () => {
 
           <button
             type="submit"
-            className="ml-auto block shrink-0 grow basis-[50px] cursor-pointer appearance-auto rounded-[50px] border-0 bg-primary px-8 py-[14px] text-[0.938rem] text-white outline-none transition-all duration-300 ease-[ease] hover:-translate-y-[3px] hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_15px_30px_rgba(0,0,0,0.35)] md:text-[1rem]"
+            className="button ml-auto block shrink-0 grow basis-[50px] cursor-pointer appearance-auto border-0 text-[0.938rem] outline-none md:text-[1rem]"
           >
             Send
           </button>
