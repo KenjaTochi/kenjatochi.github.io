@@ -1,4 +1,5 @@
-// Set `link` to a project URL (live demo, repo, etc.) to make that card clickable.
+// Set `featured: true` to show a project on the home page.
+// Projects without an image use a simple initial placeholder card.
 export const projects = [
   {
     title: 'Portfolio Website',
@@ -8,6 +9,7 @@ export const projects = [
     imageAvif: 'images/portfoliowebsite.avif',
     alt: 'Portfolio Website',
     link: 'https://github.com/KenjaTochi/kenjatochi.github.io',
+    featured: true,
   },
   {
     title: 'Arms Race',
@@ -16,6 +18,7 @@ export const projects = [
     image: 'images/armsrace.png',
     alt: 'Arms Race Game',
     link: 'https://github.com/KenjaTochi/Arms-Race',
+    featured: true,
   },
   {
     title: 'DustBlade',
@@ -25,6 +28,7 @@ export const projects = [
     imageAvif: 'images/dustblade.avif',
     alt: 'DustBlade Game',
     link: 'https://www.youtube.com/watch?v=0ZTXZ6Ei6yI&list',
+    featured: true,
   },
   {
     title: 'Shopping Website',
@@ -34,6 +38,7 @@ export const projects = [
     imageAvif: 'images/shoppingwebsite.avif',
     alt: 'Shopping Website',
     link: 'https://github.com/KenjaTochi/Shopping-Website-Demo',
+    featured: true,
   },
   {
     title: 'Cox 3D Prints',
@@ -43,6 +48,7 @@ export const projects = [
     imageAvif: 'images/3dprinter.avif',
     alt: '3D Printing Projects',
     link: 'https://cox3dprints.com/',
+    featured: true,
   },
   {
     title: 'Drone Flying',
@@ -52,5 +58,37 @@ export const projects = [
     imageAvif: 'images/drone.avif',
     alt: 'Drone Flying',
     link: '',
+    featured: true,
+  },
+  // Filler projects for the full /projects page — replace with real work.
+  {
+    title: 'Campus Course Planner',
+    year: '2024',
+    description:
+      'Filler project: a scheduling tool for mapping out classes and degree requirements.',
+    link: '',
+  },
+  {
+    title: 'Game Jam Prototype',
+    year: '2024',
+    description:
+      'Filler project: a small cooperative puzzle game built during a weekend game jam.',
+    link: '',
+  },
+  {
+    title: 'Automation Scripts',
+    year: '2024',
+    description:
+      'Filler project: scripts for organizing files and automating repetitive tasks.',
+    link: '',
+  },
+  {
+    title: 'Portfolio Experiments',
+    year: '2023',
+    description:
+      'Filler project: early layout and interaction prototypes that led to this website.',
+    link: '',
   },
 ]
+
+export const featuredProjects = projects.filter((project) => project.featured)
