@@ -98,14 +98,14 @@ const ProfileHeadshot = ({
         </picture>
 
         <div
-          className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.12)] [backface-visibility:hidden] [transform:rotateY(180deg)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
+          className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_10px_25px_rgba(0,0,0,0.12)] [backface-visibility:hidden] [transform:rotateY(180deg)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
           aria-hidden={showQr ? undefined : 'true'}
         >
           <img
             src={assetPath('images/site-qr.svg')}
             alt="QR code linking to https://kenjatochi.github.io/"
             draggable={false}
-            className="h-full w-full rounded-lg object-contain"
+            className="h-[70%] w-[70%] object-contain"
           />
         </div>
       </div>

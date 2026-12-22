@@ -1,239 +1,178 @@
+import { Fragment } from 'react'
+import { resume } from '../data/resume.js'
+import { assetPath } from '../utils/assetPath.js'
 import SectionTitle from './SectionTitle.jsx'
 
+const sectionHeadingClasses =
+  'mb-1.5 border-b border-current pb-0.5 text-[0.9375rem] font-bold uppercase tracking-[0.02em] md:text-[1rem]'
+
+const Entry = ({ entry }) => (
+  <div>
+    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-4">
+      <p>
+        {entry.href ? (
+          <a
+            href={entry.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold hover:underline"
+          >
+            {entry.title}
+          </a>
+        ) : (
+          <strong>{entry.title}</strong>
+        )}
+        {' | '}
+        {entry.meta}
+      </p>
+      <p className="shrink-0 whitespace-nowrap text-[0.75rem] md:text-[0.8125rem]">
+        {entry.date}
+      </p>
+    </div>
+
+    {entry.bullets && (
+      <ul className="mt-1 list-disc space-y-0.5 pl-5">
+        {entry.bullets.map((bullet) => (
+          <li key={bullet}>{bullet}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+)
+
+const ResumeSection = ({ title, children }) => (
+  <section>
+    <h3 className={sectionHeadingClasses}>{title}</h3>
+    {children}
+  </section>
+)
+
+const EntryList = ({ entries }) => (
+  <div className="space-y-2">
+    {entries.map((entry) => (
+      <Entry key={entry.title} entry={entry} />
+    ))}
+  </div>
+)
+
 const Resume = () => {
+  const { name, contact, education, skillGroups, awards } = resume
+
   return (
     <article id="resume" className="py-4 md:py-8">
       <SectionTitle>Resume</SectionTitle>
 
       <div className="mx-auto max-w-200 px-4">
-        <div className="rounded-2xl bg-raised p-6 shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)] md:p-8">
-          <header className="border-b border-secondary pb-6 text-center">
-            <h2 className="text-[1.5rem] font-bold text-ink md:text-[2rem]">
-              Ethan H.R. Cox
+        <div className="mb-5 flex justify-center">
+          <a
+            href={assetPath('Ethan-Cox-Resume.pdf')}
+            download="Ethan-Cox-Resume.pdf"
+            type="application/pdf"
+            className="button inline-flex items-center gap-2 text-[0.938rem] md:text-[1rem]"
+          >
+            <i className="bx bx-download text-[1.25rem]" aria-hidden="true" />
+            Download Resume (PDF)
+          </a>
+        </div>
+
+        <div className="rounded-2xl bg-raised p-5 shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)] sm:p-6 md:p-8">
+          <header className="border-b border-secondary pb-3.5 text-center">
+            <h2 className="text-[1.5rem] font-bold uppercase tracking-[0.04em] text-ink md:text-[1.875rem]">
+              {name}
             </h2>
-            <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[0.9rem] font-semibold text-accent">
-              <a href="tel:+19123878211" className="hover:underline">
-                Cell
-              </a>
-              <a href="mailto:ecox46@gatech.edu" className="hover:underline">
-                Email
-              </a>
-              <a
-                href="https://www.linkedin.com/in/ethan-hr-cox/"
-                className="hover:underline"
-              >
-                LinkedIn
-              </a>
-              <a href="https://kenjatochi.github.io/" className="hover:underline">
-                Github
-              </a>
+            <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-[0.78rem] font-semibold text-accent md:text-[0.85rem]">
+              {contact.map((item, index) => (
+                <Fragment key={item.href}>
+                  {index > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden text-secondary sm:inline"
+                    >
+                      |
+                    </span>
+                  )}
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith('http') ? '_blank' : undefined}
+                    rel={
+                      item.href.startsWith('http')
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    className="whitespace-nowrap hover:underline"
+                  >
+                    {item.label}
+                  </a>
+                </Fragment>
+              ))}
             </div>
           </header>
 
-          <div className="mt-6 space-y-5 text-left">
-            <section>
-              <h3 className="mb-2 border-b border-current pb-1 font-bold uppercase">
-                Education
-              </h3>
-
-              <div className="mb-2">
-                <p>
-                  <strong>Georgia Southern University</strong> | Statesboro, GA
-                </p>
-                <p>
-                  Bachelor of Science in Computer Science | July 2026 | GPA:
-                  3.89 | Magna Cum Laude
-                </p>
-                <p>Certification: Game Programming</p>
+          <div className="mt-3.5 space-y-4 text-[0.8125rem] leading-[1.45] text-secondary md:text-[0.875rem]">
+            <ResumeSection title="Education">
+              <div className="space-y-1.5">
+                {education.map((item) => (
+                  <div key={item.school}>
+                    <p>
+                      <strong>{item.school}</strong>
+                      {item.detail}
+                    </p>
+                    <div className="space-y-0.5">
+                      {item.programs.map((program) =>
+                        program.degree ? (
+                          <p key={program.degree}>
+                            <span className="italic">{program.degree}</span>
+                            {program.details && `, ${program.details}`}
+                            {program.honors && (
+                              <>
+                                {' '}
+                                <strong>{program.honors}</strong>
+                              </>
+                            )}
+                          </p>
+                        ) : (
+                          <p key={program.text} className="italic">
+                            {program.text}
+                          </p>
+                        ),
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
+            </ResumeSection>
 
-              <div>
-                <p>
-                  <strong>South Georgia State College</strong> | Waycross, GA
-                </p>
-                <p>
-                  Associate of Science in Computer Science | July 2024 | GPA:
-                  3.85 | Honor Graduate
-                </p>
+            <ResumeSection title="Technical Skills">
+              <div className="space-y-0.5">
+                {skillGroups.map((group) => (
+                  <p key={group.label}>
+                    <strong>{group.label}</strong> {group.items}
+                  </p>
+                ))}
               </div>
-            </section>
+            </ResumeSection>
 
-            <section>
-              <h3 className="mb-2 border-b border-current pb-1 font-bold uppercase">
-              Technical Skills
-              </h3>
-              <p>
-                <strong>Languages and Markup:</strong> Java, Python, C#,
-                GDScript, HTML, CSS
-              </p>
-              <p>
-                <strong>Software and Tools:</strong> Linux, jGRASP, Unity,
-                Godot, GitHub, Visual Studio, Microsoft Office, FlashPrint 5,
-                Ultimaker Cura, Blender, Wireshark, Formspree
-              </p>
-            </section>
+            <ResumeSection title="Project Experience">
+              <EntryList entries={resume.projectExperience} />
+            </ResumeSection>
 
-            <section>
-              <h3 className="mb-2 border-b border-current pb-1 font-bold uppercase">Project Experience</h3>
+            <ResumeSection title="Work Experience">
+              <EntryList entries={resume.workExperience} />
+            </ResumeSection>
 
-              <div className="space-y-3">
-                <div>
-                  <p>
-                    <strong>Computer Vision Capstone</strong> | Python | May
-                    2026 – July 2026
+            <ResumeSection title="Activities">
+              <EntryList entries={resume.activities} />
+            </ResumeSection>
+
+            <ResumeSection title="Awards and Certificates">
+              <div className="space-y-0.5">
+                {awards.map((award) => (
+                  <p key={award.label}>
+                    <strong>{award.label}</strong> {award.detail}
                   </p>
-                  <ul className="list-disc pl-5">
-                    <li>Developed Python scripts for model training and detection.</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <p>
-                    <strong>Credit Card Fraud Detection</strong> | Python,
-                    PyTorch | February 2026 – May 2026
-                  </p>
-                  <ul className="list-disc pl-5">
-                    <li>
-                      Preprocessed a Kaggle credit card dataset and used
-                      stratified sampling to preserve class proportions across
-                      training, validation, and test sets.
-                    </li>
-                    <li>
-                      Evaluated model performance with a classification report
-                      and confusion matrix, focusing on precision, recall, and
-                      F1 score.
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <p>
-                    <strong>Arms Race</strong> | GDScript, Godot | August 2025 –
-                    December 2025
-                  </p>
-                  <ul className="list-disc pl-5">
-                    <li>
-                      Built pause menus, settings panels, and audio controls for
-                      a 2D platform fighter.
-                    </li>
-                    <li>
-                      Implemented timed rounds with randomized rules, integrated
-                      multiple maps, and designed a character upgrade framework.
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <p>
-                    <strong>Shopping Website</strong> | HTML, CSS, Node.js |
-                    June 2025 – July 2025
-                  </p>
-                  <ul className="list-disc pl-5">
-                    <li>
-                      Built an e-commerce site with a JSON product catalog and
-                      server-side templates.
-                    </li>
-                    <li>
-                      Added dynamic search, category filters, and a shopping cart
-                      that updates automatically.
-                    </li>
-                  </ul>
-                </div>
+                ))}
               </div>
-            </section>
-
-            <section>
-              <h3 className="mb-2 border-b border-current pb-1 font-bold uppercase">Work Experience</h3>
-
-              <div className="space-y-3">
-                <div>
-                  <p>
-                    <strong>402d Software Engineering Group</strong> | Computer
-                    Scientist
-                  </p>
-                  <p>Warner Robins, GA | July 2026 – Present</p>
-                </div>
-
-                <div>
-                  <p>
-                    <strong>Cox 3-D Prints</strong> | Sole Proprietor | January
-                    2023 – January 2025
-                  </p>
-                  <ul className="list-disc pl-5">
-                    <li>
-                      Founded a 3D printing business and partnered with local
-                      colleges.
-                    </li>
-                    <li>Built outreach tools using Google Domains and Google Sites.</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section>
-              <h3 className="mb-2 border-b border-current pb-1 font-bold uppercase">Activities</h3>
-
-              <div className="space-y-3">
-                <div>
-                  <p>
-                    <strong>George Anne Media Group</strong> | Reflector Staff |
-                    March 2025 – May 2025
-                  </p>
-                  <ul className="list-disc pl-5">
-                    <li>
-                      Added more than 10,000 contacts to the email outreach
-                      database and earned over $1,000 in commission.
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <p>
-                    <strong>Association for Computing Machinery</strong> |
-                    Marketer | August 2024 – Present
-                  </p>
-                  <ul className="list-disc pl-5">
-                    <li>
-                      Manage promotional campaigns across three channels,
-                      doubling student meeting attendance.
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <p>
-                    <strong>Institute of Electrical and Electronics Engineers</strong>{' '}
-                    | Member | August 2024 – Present
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            <section>
-              <h3 className="mb-2 border-b border-current pb-1 font-bold uppercase">
-                Awards and Certifications
-              </h3>
-              <ul className="list-disc space-y-1 pl-5">
-                <li>
-                  <strong>President&apos;s List:</strong> Georgia Southern
-                  University (Fall 2025, Fall 2024); South Georgia State College
-                  (Spring 2023, Fall 2022).
-                </li>
-                <li>
-                  <strong>Dean&apos;s List:</strong> Georgia Southern University
-                  (Spring 2026); South Georgia State College (Spring 2024, Fall
-                  2023).
-                </li>
-                <li>
-                  <strong>Academic Honors List:</strong> South Georgia State
-                  College (Summer 2024, Summer 2023).
-                </li>
-                <li>
-                  <strong>Part 107 Remote Pilot Certificate:</strong> Federal
-                  Aviation Administration, May 2023.
-                </li>
-              </ul>
-            </section>
+            </ResumeSection>
           </div>
         </div>
       </div>
