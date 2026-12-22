@@ -1,9 +1,11 @@
 // Set `featured: true` to show a project on the home page.
 // Projects without an image use a simple initial placeholder card.
-export const projects = [
+// Dates use YYYY-MM so they sort chronologically; `end: null` means Present.
+const projectList = [
   {
     title: 'Portfolio Website',
-    year: '2026',
+    start: '2025-04',
+    end: null,
     description: 'Personal site showcasing projects, and contact info.',
     image: 'images/portfoliowebsite.webp',
     imageAvif: 'images/portfoliowebsite.avif',
@@ -13,7 +15,8 @@ export const projects = [
   },
   {
     title: 'Arms Race',
-    year: '2025',
+    start: '2025-08',
+    end: '2025-12',
     description: '2D Smash-style fighter with UI systems and playable maps.',
     image: 'images/armsrace.png',
     alt: 'Arms Race Game',
@@ -22,7 +25,8 @@ export const projects = [
   },
   {
     title: 'DustBlade',
-    year: '2025',
+    start: '2025-08',
+    end: '2026-12',
     description: 'Top-down survival game featuring enemy AI and leveling.',
     image: 'images/dustblade.webp',
     imageAvif: 'images/dustblade.avif',
@@ -32,7 +36,8 @@ export const projects = [
   },
   {
     title: 'Shopping Website',
-    year: '2025',
+    start: '2025-06',
+    end: '2025-07',
     description: 'Node.js storefront with search, filters, and shopping cart.',
     image: 'images/shoppingwebsite.webp',
     imageAvif: 'images/shoppingwebsite.avif',
@@ -42,7 +47,8 @@ export const projects = [
   },
   {
     title: 'Cox 3D Prints',
-    year: '2023',
+    start: '2023-01',
+    end: null,
     description: 'Designed Blender models and printed custom school projects.',
     image: 'images/3dprinter.webp',
     imageAvif: 'images/3dprinter.avif',
@@ -52,7 +58,8 @@ export const projects = [
   },
   {
     title: 'Drone Flying',
-    year: '2022',
+    start: '2023-05',
+    end: '2027-08',
     description: 'Recreational flying focused on aerial photography practice.',
     image: 'images/drone.webp',
     imageAvif: 'images/drone.avif',
@@ -60,35 +67,57 @@ export const projects = [
     link: '',
     featured: true,
   },
-  // Filler projects for the full /projects page — replace with real work.
   {
-    title: 'Campus Course Planner',
-    year: '2024',
-    description:
-      'Filler project: a scheduling tool for mapping out classes and degree requirements.',
+    title: 'Lava Escape Demo',
+    start: '2025-01',
+    end: '2025-04',
+    description: 'Blank',
     link: '',
   },
   {
-    title: 'Game Jam Prototype',
-    year: '2024',
-    description:
-      'Filler project: a small cooperative puzzle game built during a weekend game jam.',
+    title: 'Unity Run Demo',
+    start: '2025-01',
+    end: '2025-01',
+    description: 'Blank',
     link: '',
   },
   {
-    title: 'Automation Scripts',
-    year: '2024',
-    description:
-      'Filler project: scripts for organizing files and automating repetitive tasks.',
+    title: 'My PC Setup',
+    start: '2022-12',
+    end: null,
+    description: 'Blank',
     link: '',
   },
   {
-    title: 'Portfolio Experiments',
-    year: '2023',
+    title: 'Calculator Solder Project',
+    start: '2024-11',
+    end: '2024-11',
+    description: 'Blank',
+    link: '',
+  },
+  {
+    title: 'SGSC Logo Charm',
+    start: '2023-01',
+    end: '2024-07',
+    description: 'Blank',
+    link: '',
+  },
+  {
+    title: 'LATTIS',
+    start: '2026-05',
+    end: '2026-07',
     description:
-      'Filler project: early layout and interaction prototypes that led to this website.',
+      'Python capstone project using YOLOv8 and BoT-SORT for real-time object detection.',
     link: '',
   },
 ]
 
-export const featuredProjects = projects.filter((project) => project.featured)
+// Full project page shows the newest start dates first.
+export const projects = [...projectList].sort((a, b) =>
+  b.start.localeCompare(a.start),
+)
+
+// Home page keeps its curated featured order.
+export const featuredProjects = projectList.filter(
+  (project) => project.featured,
+)

@@ -71,7 +71,7 @@ const Resume = () => {
             className="button inline-flex items-center gap-2 text-[0.938rem] md:text-[1rem]"
           >
             <i className="bx bx-download text-[1.25rem]" aria-hidden="true" />
-            Download Resume (PDF)
+            Download (PDF)
           </a>
         </div>
 

@@ -8,9 +8,8 @@ const ProjectsPage = () => (
 
     <p className="mx-auto mb-10 max-w-175 px-4 text-center leading-[1.6] text-body">
       This is the full collection of projects I have worked on — a mix of
-      coursework, game development, web experiments, and hands-on builds. Some
-      of the entries here are filler placeholders while I keep adding to the
-      list.
+      coursework, game development, web experiments, and hands-on builds.
+      Projects are ordered by start date, most recent first.
     </p>
 
     <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-8 px-4 sm:grid-cols-2 lg:grid-cols-3">
