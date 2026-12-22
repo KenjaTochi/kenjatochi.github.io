@@ -16,7 +16,7 @@ npm run preview  # preview the production build locally
 ## Project structure
 
 - `src/components/` – React components for pages and sections (Home, About, Projects, Contact, Resume, Quotes, Footer)
-- `src/data/projects.js` – project card content (`featured: true` shows on the home page)
+- `src/data/projects.js` – project cards and detail pages (`featured: true` shows on the home page)
 - `src/index.css` – Tailwind import, theme tokens, and base styles
 - `public/` – static assets copied as-is into the build (`images/`, Google site verification file)
 - `.github/workflows/deploy.yml` – GitHub Actions workflow that builds and deploys to GitHub Pages
@@ -25,6 +25,7 @@ npm run preview  # preview the production build locally
 
 - `/` – home page with the scrollable Home, About, Projects, and Contact sections
 - `/about`, `/projects`, `/contact` – standalone pages
+- `/projects/<slug>` – per-project pages generated from `src/data/projects.js` (for example, `/projects/portfolio-website`)
 - `/quotes`, `/resume` – unlinked pages that use the alternate navbar
 - Any other path shows the custom 404 page
 

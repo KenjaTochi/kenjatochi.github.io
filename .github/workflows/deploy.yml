@@ -40,6 +40,10 @@ jobs:
             mkdir -p "dist/$route"
             cp dist/index.html "dist/$route/index.html"
           done
+          for slug in $(node --input-type=module -e "import { projects } from './src/data/projects.js'; console.log(projects.map((project) => project.slug).join(' '))"); do
+            mkdir -p "dist/projects/$slug"
+            cp dist/index.html "dist/projects/$slug/index.html"
+          done
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
