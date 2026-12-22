@@ -100,15 +100,14 @@
   }
 
   /*
-   * The original stylesheet never changed the font, colour or resize
-   * behaviour of form controls, so they used the browser defaults.
-   * Preflight forces them to inherit; roll those properties back.
+   * Keep the browser's default control colours, but inherit the site font so
+   * Formspree fields and buttons match the rest of the portfolio.
    */
   input,
   textarea,
   button {
-    font-family: revert;
     color: revert;
+    font-family: inherit;
   }
 
   input,
@@ -127,7 +126,8 @@
   }
 
   textarea {
-    resize: revert;
+    resize: vertical;
+    max-width: 100%;
   }
 
   ::placeholder {
