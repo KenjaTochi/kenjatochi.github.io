@@ -1,4 +1,5 @@
 import { assetPath } from '../utils/assetPath.js'
+import ProfileHeadshot from './ProfileHeadshot.jsx'
 import SectionTitle from './SectionTitle.jsx'
 
 const subheadingClasses =
@@ -29,17 +30,11 @@ const AboutPage = () => {
             </p>
           </div>
 
-          <picture>
-            <source
-              srcSet={assetPath('images/portfolio.avif')}
-              type="image/avif"
-            />
-            <img
-              src={assetPath('images/portfolio.webp')}
-              alt="Ethan Cox"
-              className="mx-auto h-60 w-60 rounded-full object-cover shadow-[0_10px_25px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)] md:h-70 md:w-70"
-            />
-          </picture>
+          <ProfileHeadshot
+            sizeClasses="h-60 w-60 md:h-70 md:w-70"
+            frameClasses="mx-auto"
+            imageClasses="shadow-[0_10px_25px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
+          />
         </div>
       </div>
 

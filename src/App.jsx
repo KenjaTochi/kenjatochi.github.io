@@ -38,7 +38,7 @@ const App = () => {
     <>
       <Navbar page={page} />
 
-      <main className="mx-auto my-20 max-w-275 rounded-[20px] bg-card px-15 py-10 shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] mobile:mx-2.5 mobile:my-17.5 mobile:px-5 mobile:py-6.25">
+      <main className="mx-auto my-20 w-full max-w-275 rounded-[20px] bg-card px-15 py-10 shadow-[0_20px_50px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] mobile:mx-2.5 mobile:my-17.5 mobile:w-auto mobile:px-5 mobile:py-6.25">
         {isHome && (
           <>
             <Home />

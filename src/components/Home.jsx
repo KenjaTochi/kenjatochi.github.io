@@ -1,4 +1,4 @@
-import { assetPath } from '../utils/assetPath.js'
+import ProfileHeadshot from './ProfileHeadshot.jsx'
 
 const Home = () => (
   <section
@@ -18,17 +18,7 @@ const Home = () => (
     </div>
 
     <div className="relative flex items-center justify-center before:absolute before:z-0 before:h-70 before:w-70 before:rounded-[50%] before:bg-primary before:content-[''] mobile:before:h-50 mobile:before:w-50">
-      <picture className="contents">
-        <source
-          srcSet={assetPath('images/portfolio.avif')}
-          type="image/avif"
-        />
-        <img
-          src={assetPath('images/portfolio.webp')}
-          alt="Ethan Cox"
-          className="relative z-1 h-60 w-60 rounded-[50%] object-cover transition-[transform] duration-300 ease-[ease] hover:transform-[scale(1.15)]"
-        />
-      </picture>
+      <ProfileHeadshot />
     </div>
   </section>
 )
