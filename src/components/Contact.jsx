@@ -67,7 +67,7 @@ const Contact = ({ title = 'Contact Me', intro = '' }) => {
         </p>
       )}
 
-      <div className="flex flex-row justify-center md:self-end md:pb-10">
+      <div className="mb-8 flex flex-wrap items-center justify-center gap-4 md:mb-10 md:gap-5">
         {socialLinks.map(({ href, label, icon }) => (
           <a
             key={href}
@@ -75,7 +75,8 @@ const Contact = ({ title = 'Contact Me', intro = '' }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="mb-4 text-[1.5rem] text-secondary hover:text-accent md:mr-8"
+            title={label}
+            className="button inline-flex h-13 w-13 items-center justify-center rounded-full p-0 text-[1.65rem] leading-none"
           >
             <i className={icon} aria-hidden="true"></i>
           </a>
