@@ -4,13 +4,15 @@ import { assetPath } from '../utils/assetPath.js'
 const HOLD_DURATION = 5000
 
 const ProfileHeadshot = ({
-  sizeClasses = 'h-60 w-60',
+  sizeClasses = 'h-60 w-60 mobile:h-50 mobile:w-50',
   frameClasses = '',
   imageClasses = '',
 }) => {
   const [isActive, setIsActive] = useState(false)
   const [showQr, setShowQr] = useState(false)
+  const [isPinned, setIsPinned] = useState(false)
   const holdTimer = useRef(null)
+  const suppressClick = useRef(false)
 
   useEffect(() => () => clearTimeout(holdTimer.current), [])
 
@@ -20,11 +22,15 @@ const ProfileHeadshot = ({
     holdTimer.current = null
   }
 
-  const startHold = () => {
+  const startHold = (pinWhenShown = false) => {
     if (holdTimer.current !== null) return
     setIsActive(true)
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null
+      if (pinWhenShown) {
+        suppressClick.current = true
+        setIsPinned(true)
+      }
       setShowQr(true)
     }, HOLD_DURATION)
   }
@@ -33,29 +39,33 @@ const ProfileHeadshot = ({
     clearHoldTimer()
     setIsActive(false)
     setShowQr(false)
+    setIsPinned(false)
   }
 
   const handlePointerEnter = (event) => {
-    if (event.pointerType === 'touch') return
+    if (event.pointerType === 'touch' || isPinned) return
     startHold()
   }
 
   const handlePointerLeave = (event) => {
-    if (event.pointerType === 'touch') return
+    if (event.pointerType === 'touch' || isPinned) return
     reset()
   }
 
   const handlePointerDown = (event) => {
-    if (event.pointerType === 'mouse') return
-    if (showQr) {
-      reset()
-      return
-    }
-    startHold()
+    suppressClick.current = false
+    if (event.pointerType === 'mouse' || showQr) return
+    startHold(true)
   }
 
   const handlePointerUp = (event) => {
-    if (event.pointerType === 'mouse' || showQr) return
+    if (
+      event.pointerType === 'mouse' ||
+      showQr ||
+      suppressClick.current
+    ) {
+      return
+    }
     reset()
   }
 
@@ -64,9 +74,24 @@ const ProfileHeadshot = ({
     reset()
   }
 
+  const handleClick = () => {
+    if (suppressClick.current) {
+      suppressClick.current = false
+      return
+    }
+    if (isPinned) {
+      reset()
+      return
+    }
+    clearHoldTimer()
+    setIsPinned(true)
+    setIsActive(true)
+    setShowQr(true)
+  }
+
   return (
     <div
-      className={`headshot relative z-1 ${sizeClasses} shrink-0 [perspective:1000px] transition-transform duration-300 ease-[ease] ${
+      className={`headshot relative z-1 cursor-pointer ${sizeClasses} shrink-0 [perspective:1000px] transition-transform duration-300 ease-[ease] ${
         isActive ? 'scale-[1.15]' : ''
       } ${frameClasses}`}
       onPointerEnter={handlePointerEnter}
@@ -74,6 +99,7 @@ const ProfileHeadshot = ({
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
+      onClick={handleClick}
       onContextMenu={(event) => event.preventDefault()}
     >
       <div
