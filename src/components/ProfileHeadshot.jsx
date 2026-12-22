@@ -91,7 +91,7 @@ const ProfileHeadshot = ({
 
   return (
     <div
-      className={`headshot relative z-1 cursor-pointer ${sizeClasses} shrink-0 [perspective:1000px] transition-transform duration-300 ease-[ease] ${
+      className={`headshot relative z-1 cursor-pointer ${sizeClasses} shrink-0 perspective-[1000px] transition-transform duration-300 ease-[ease] ${
         isActive ? 'scale-[1.15]' : ''
       } ${frameClasses}`}
       onPointerEnter={handlePointerEnter}
@@ -103,12 +103,12 @@ const ProfileHeadshot = ({
       onContextMenu={(event) => event.preventDefault()}
     >
       <div
-        className={`relative h-full w-full transition-transform duration-500 ease-[ease] [transform-style:preserve-3d] ${
-          showQr ? '[transform:rotateY(180deg)]' : ''
+        className={`relative h-full w-full transition-transform duration-500 ease-[ease] transform-3d ${
+          showQr ? 'transform-[rotateY(180deg)]' : ''
         }`}
       >
         <picture
-          className="absolute inset-0 block h-full w-full rounded-full [backface-visibility:hidden]"
+          className="absolute inset-0 block h-full w-full rounded-full backface-hidden"
           aria-hidden={showQr ? 'true' : undefined}
         >
           <source
@@ -124,7 +124,7 @@ const ProfileHeadshot = ({
         </picture>
 
         <div
-          className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_10px_25px_rgba(0,0,0,0.12)] [backface-visibility:hidden] [transform:rotateY(180deg)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
+          className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_10px_25px_rgba(0,0,0,0.12)] backface-hidden transform-[rotateY(180deg)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
           aria-hidden={showQr ? undefined : 'true'}
         >
           <img

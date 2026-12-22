@@ -2,7 +2,7 @@ import SectionTitle, { sectionClasses } from './SectionTitle.jsx'
 
 const About = () => (
   <section id="about" className={`mt-[-6%] ${sectionClasses}`}>
-    <SectionTitle>About</SectionTitle>
+    <SectionTitle>About Me</SectionTitle>
 
     <div className="mx-auto grid w-full max-w-175 grid-cols-[100%] gap-x-8 px-4 md:max-w-200">
       <p className="text-justify leading-[1.6] text-body">
