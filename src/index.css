@@ -165,4 +165,12 @@
     outline: 2px dotted var(--theme-accent);
     outline-offset: 4px;
   }
+
+  /* Keep press-and-hold on the headshot from selecting or opening touch callouts. */
+  .headshot {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
 }

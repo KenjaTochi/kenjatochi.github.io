@@ -118,6 +118,18 @@ const Navbar = ({ page = 'home' }) => {
     const triggerOffset = sections[0].offsetTop
 
     const handleScroll = () => {
+      // Tall viewports may not be able to scroll the last section up to the
+      // trigger line, so highlight it whenever the page reaches the bottom.
+      const isAtBottom =
+        window.scrollY > 0 &&
+        Math.ceil(window.scrollY + window.innerHeight) >=
+          document.documentElement.scrollHeight
+
+      if (isAtBottom) {
+        setActiveSection(sections[sections.length - 1].id)
+        return
+      }
+
       const scrollPosition = window.scrollY + triggerOffset
       let current = sections[0].id
 
