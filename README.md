@@ -27,7 +27,7 @@ npm run preview  # preview the production build locally
 - `/about`, `/projects`, `/contact` – standalone pages
 - `/projects/<slug>` – per-project pages generated from `src/data/projects.js` (for example, `/projects/portfolio-website`)
 - `/quotes`, `/resume` – unlinked pages that use the alternate navbar
-- Any other path shows the custom 404 page
+- Any other path shows a custom 404 page
 
 ## Deployment (GitHub Pages)
 

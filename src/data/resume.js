@@ -1,4 +1,5 @@
-// Content mirrors Cox Ethan HR Resume 2026v3.docx / .pdf.
+// Content mirrors my (EC) latest resume/ .pdf.
+// Wondering if a CV is necessary
 export const resume = {
   name: 'Ethan H.R. Cox',
   contact: [

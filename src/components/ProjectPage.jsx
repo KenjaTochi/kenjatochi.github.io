@@ -49,7 +49,7 @@ const ResourceList = ({ resources }) => (
             href={resource.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-2 leading-[1.5] text-body transition-colors hover:text-accent"
+            className="flex items-start gap-2 leading-normal text-body transition-colors hover:text-accent"
           >
             <LinkIcon
               type={iconType}
@@ -135,7 +135,7 @@ const ProjectPage = ({ slug }) => {
                 src={assetPath(item.src)}
                 alt={item.alt}
                 loading="lazy"
-                className="aspect-[3/4] w-full rounded-2xl bg-field object-contain shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
+                className="aspect-3/4 w-full rounded-2xl bg-field object-contain shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
               />
             ))}
           </div>
