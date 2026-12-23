@@ -20,6 +20,7 @@ const activeUnderline =
 const activePageClasses = 'button -mx-3 inline-block px-3 py-1.5'
 
 const COMPACT_QUERY = '(max-width: 699px)'
+const SECRET_HOLD_DURATION = 5000
 
 const iconButtonClasses =
   'flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[1.8rem] leading-none text-nav transition-colors duration-300 hover:text-accent'
@@ -38,6 +39,8 @@ const Navbar = ({ page = 'home' }) => {
   const menuButtonRef = useRef(null)
   const closeButtonRef = useRef(null)
   const wasMenuOpen = useRef(false)
+  const secretHoldTimer = useRef(null)
+  const suppressBrandClick = useRef(false)
   const base = import.meta.env.BASE_URL
 
   const getHref = (item) => {
@@ -55,6 +58,47 @@ const Navbar = ({ page = 'home' }) => {
       isActiveSection ? `active ${activeUnderline}` : ''
     }`
   }
+
+  useEffect(() => () => clearTimeout(secretHoldTimer.current), [])
+
+  const clearSecretHold = () => {
+    if (secretHoldTimer.current === null) return
+    clearTimeout(secretHoldTimer.current)
+    secretHoldTimer.current = null
+  }
+
+  const startSecretHold = (event) => {
+    if (isSecret || (event.pointerType === 'mouse' && event.button !== 0)) {
+      return
+    }
+
+    suppressBrandClick.current = false
+    if (secretHoldTimer.current !== null) return
+
+    secretHoldTimer.current = setTimeout(() => {
+      secretHoldTimer.current = null
+      suppressBrandClick.current = true
+      window.location.assign(`${base}quotes`)
+    }, SECRET_HOLD_DURATION)
+  }
+
+  const handleBrandClick = (event) => {
+    if (!suppressBrandClick.current) return
+    event.preventDefault()
+    suppressBrandClick.current = false
+  }
+
+  const brandHoldProps = isSecret
+    ? {}
+    : {
+        onPointerDown: startSecretHold,
+        onPointerUp: clearSecretHold,
+        onPointerLeave: clearSecretHold,
+        onPointerCancel: clearSecretHold,
+        onBlur: clearSecretHold,
+        onClick: handleBrandClick,
+        onContextMenu: (event) => event.preventDefault(),
+      }
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(COMPACT_QUERY)
@@ -168,7 +212,8 @@ const Navbar = ({ page = 'home' }) => {
             <>
               <a
                 href={base}
-                className={`justify-self-start text-secondary ${
+                {...brandHoldProps}
+                className={`select-none justify-self-start text-secondary [-webkit-touch-callout:none] ${
                   isSecret
                     ? 'text-[clamp(0.65rem,3.2vw,0.938rem)]'
                     : ''
@@ -193,7 +238,11 @@ const Navbar = ({ page = 'home' }) => {
             </>
           ) : (
             <>
-              <a href={base} className="text-secondary">
+              <a
+                href={base}
+                {...brandHoldProps}
+                className="select-none text-secondary [-webkit-touch-callout:none]"
+              >
                 {brand}
               </a>
 
