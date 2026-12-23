@@ -4,8 +4,9 @@
 // Personal copy lives in `overview`, `challenges`, and `outcome` as arrays of
 // paragraphs; "Blank" marks fields still to fill in.
 // Optional media: `gif` plays once on hover after a short delay, `video`
-// replaces the cover media, `gallery` adds extra photos under the cover, and
-// `imageFit: 'contain'` shows the full image instead of cropping it.
+// replaces the cover media, `gallery` adds extra photos under the cover,
+// `imageFit: 'contain'` shows the full image without cropping, and
+// `cardImagePosition` crops a contained image on cards around that focal point.
 // `resources` lists external tutorials/assets used while making the project.
 
 const projectList = [
@@ -258,6 +259,7 @@ const projectList = [
     end: null,
     description: 'Designed Blender models and printed custom school projects.',
     image: 'images/3dprinter.jpg',
+    imageFit: 'contain',
     alt: 'FlashForge Adventure 3 3D printer',
     links: [{ label: 'Website', href: 'https://cox3dprints.com/' }],
     tools: [
@@ -458,6 +460,7 @@ const projectList = [
     image: 'images/calculator-solder-parts.jpg',
     imageFit: 'contain',
     alt: 'Calculator kit parts laid out before assembly',
+    cardImagePosition: 'center top',
     links: [
       { label: 'Product', href: 'https://www.amazon.com/dp/B0CT5N73HK' },
     ],
@@ -494,6 +497,7 @@ const projectList = [
     image: 'images/sgsc-logo-charm.jpg',
     imageFit: 'contain',
     alt: 'SGSC logo charm keychain',
+    cardImagePosition: 'center 44%',
     links: [{ label: 'Cox 3D Prints', href: 'https://cox3dprints.com/' }],
     tools: ['Blender', '3D Printing'],
     overview: [

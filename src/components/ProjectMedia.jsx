@@ -1,53 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '../utils/assetPath.js'
-
-const GIF_DELAY = 2000
+import { useHoverGif } from '../utils/useHoverGif.js'
 
 const ProjectMedia = ({ project }) => {
-  const [showGif, setShowGif] = useState(false)
-  const [gifKey, setGifKey] = useState(0)
-  const hoverTimer = useRef(null)
-
-  useEffect(() => () => clearTimeout(hoverTimer.current), [])
-
-  const handlePointerEnter = (event) => {
-    if (
-      event.pointerType === 'touch' ||
-      !project.gif ||
-      project.video ||
-      hoverTimer.current !== null
-    ) {
-      return
-    }
-
-    hoverTimer.current = setTimeout(() => {
-      hoverTimer.current = null
-      setGifKey((key) => key + 1)
-      setShowGif(true)
-    }, GIF_DELAY)
-  }
-
-  const handlePointerLeave = (event) => {
-    if (event.pointerType === 'touch') return
-    if (hoverTimer.current !== null) {
-      clearTimeout(hoverTimer.current)
-      hoverTimer.current = null
-    }
-    setShowGif(false)
-  }
+  const { gifKey, gifSrc, showGif, handlePointerEnter, handlePointerLeave } =
+    useHoverGif({ gif: project.gif, disabled: Boolean(project.video) })
 
   const shadowClasses =
     'shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
   const isContained = project.imageFit === 'contain'
   const frameClasses = isContained
-    ? 'mx-auto aspect-[3/4] w-full max-w-md'
+    ? 'mx-auto w-fit max-w-full'
     : 'aspect-video w-full'
-  const imageFitClass = isContained ? 'object-contain' : 'object-cover'
-
-  // A fresh query value makes the browser restart the GIF on each hover.
-  const gifSrc = project.gif
-    ? `${assetPath(project.gif)}?play=${gifKey}`
-    : null
+  const imageFitClass = isContained
+    ? 'block h-auto max-h-[34rem] w-auto max-w-full object-contain'
+    : 'h-full w-full object-cover'
 
   if (project.video) {
     return (
