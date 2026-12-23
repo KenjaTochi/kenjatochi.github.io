@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { GIF_DELAY } from '../utils/useHoverGif.js'
 import ThemeToggle from './ThemeToggle.jsx'
 
 const mainNavItems = [
@@ -20,7 +21,6 @@ const activeUnderline =
 const activePageClasses = 'button -mx-3 inline-block px-3 py-1.5'
 
 const COMPACT_QUERY = '(max-width: 699px)'
-const SECRET_HOLD_DURATION = 5000
 
 const iconButtonClasses =
   'flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[1.8rem] leading-none text-nav transition-colors duration-300 hover:text-accent'
@@ -79,7 +79,7 @@ const Navbar = ({ page = 'home' }) => {
       secretHoldTimer.current = null
       suppressBrandClick.current = true
       window.location.assign(`${base}quotes`)
-    }, SECRET_HOLD_DURATION)
+    }, GIF_DELAY)
   }
 
   const handleBrandClick = (event) => {

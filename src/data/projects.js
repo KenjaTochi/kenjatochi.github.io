@@ -261,14 +261,26 @@ const projectList = [
     image: 'images/3dprinter.jpg',
     imageFit: 'contain',
     alt: 'FlashForge Adventure 3 3D printer',
-    links: [{ label: 'Website', href: 'https://cox3dprints.com/' }],
+    links: [
+      { label: 'Website', href: 'https://cox3dprints.com/' },
+      {
+        label: 'FlashForge Adventurer 3',
+        href: 'https://flashforge-au.com/products/adventurer-3',
+      },
+      {
+        label: 'Creality Ender 3 V2',
+        href: 'https://store.creality.com/products/ender-3-v2-3d-printer',
+      },
+    ],
     tools: [
       'Blender',
       'FlashPrint',
       'Ultimaker Cura',
-      'AutoCAD',
+      'Autodesk Fusion',
       'Printables',
       'Google Sites',
+      'Squarespace',
+      'Microsoft Excel',
     ],
     overview: [
       `I founded Cox 3D Prints with the goal of turning an idea into a
@@ -298,6 +310,7 @@ const projectList = [
       I never spent a single cent and only spent my time, which I think I get
       more out of than anything else.`,
     ],
+    gif: 'images/adventure-3.gif',
     featured: true,
   },
   {
@@ -308,7 +321,24 @@ const projectList = [
     image: 'images/drone.webp',
     imageAvif: 'images/drone.avif',
     alt: 'Drone Flying',
-    links: [],
+    links: [
+      {
+        label: 'Contixo F22',
+        href: 'https://contixodrones.com/products/contixo-f22-fpv-drone-with-camera',
+      },
+      {
+        label: 'Drone Pilot Ground School',
+        href: 'https://www.dronepilotgroundschool.com/',
+      },
+      {
+        label: 'FAA Links',
+        href: 'https://www.faa.gov/uas',
+      },
+      {
+        label: 'Part 107',
+        href: 'https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot',
+      },
+    ],
     tools: ['Drone', 'Flying'],
     overview: [
       `I have wanted to fly for as long as I can remember. I remember getting
@@ -345,7 +375,15 @@ const projectList = [
     description: 'Lava Escape 3D platformer using Unity and C++.',
     image: 'images/lava-escape-demo.jpg',
     alt: 'Lava Escape 3D platformer level in the Unity editor',
-    links: [{ label: 'YouTube (Coming Soon)', icon: 'youtube', pending: true }],
+    links: [
+      {
+        label: 'YouTube Demo',
+        href: 'https://www.youtube.com/watch?v=wrqW64EGS5w',
+      },
+      {
+        label: 'GitHub (Coming Soon)',
+      },
+    ],
     tools: ['Unity', 'Free Assets', 'Demo'],
     overview: [
       `I made a Lava Escape 3D platformer using Unity and C++ with a sphere
@@ -369,6 +407,11 @@ const projectList = [
       platformer demo (without UI).`,
     ],
     resources: [
+      {
+        label: 'How to Make Your First Game TODAY! (Unity 3D) — Jonas Tyroller',
+        href: 'https://www.youtube.com/watch?v=pCBqgREiSUE',
+        type: 'tutorial',
+      },
       {
         label: 'Battle Music',
         href: 'https://pixabay.com/music/build-up-scenes-battle-music-148385/',
@@ -394,7 +437,15 @@ const projectList = [
     description: 'Limited run demo in Unity with 3 levels of difficulty.',
     image: 'images/unity-run-demo.jpg',
     alt: 'Unity Run Demo level with floating platforms',
-    links: [{ label: 'YouTube (Coming Soon)', icon: 'youtube', pending: true }],
+    links: [
+      {
+        label: 'YouTube Demo',
+        href: 'https://www.youtube.com/watch?v=OSB5vJekW2g',
+      },
+      {
+        label: 'GitHub (Coming Soon)',
+      },
+    ],
     tools: ['Unity', 'Run', 'Demo'],
     overview: [
       `I made a limited Run demo in Unity with 3 different difficulty levels to
@@ -411,6 +462,14 @@ const projectList = [
       `I made a 3-level game with a semi-ending. It was my first, like, runner
       game.`,
     ],
+    resources: [
+      {
+        label: 'How to Make Your First Game TODAY! (Unity 3D) — Jonas Tyroller',
+        href: 'https://www.youtube.com/watch?v=pCBqgREiSUE',
+        type: 'tutorial',
+      },
+    ],
+    gif: 'images/unity-run-demo.gif',
   },
   {
     title: 'My PC Setup',
@@ -450,6 +509,7 @@ const projectList = [
       rig and know a lot more about hardware components—enough that I can even
       help my friends or family with it.`,
     ],
+    gif: 'images/keyboard-gaming.gif',
   },
   {
     title: 'Calculator Solder Project',

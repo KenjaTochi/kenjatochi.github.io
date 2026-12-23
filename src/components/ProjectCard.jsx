@@ -6,13 +6,20 @@ const cardClasses =
   'project-card block overflow-hidden rounded-2xl bg-raised shadow-[0_10px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-[ease] hover:-translate-y-1.5 dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
 
 const ProjectCard = ({ project }) => {
-  const { gifKey, gifSrc, showGif, handlePointerEnter, handlePointerLeave } =
-    useHoverGif({ gif: project.gif })
+  const {
+    containerRef,
+    gifKey,
+    gifSrc,
+    showGif,
+    handlePointerEnter,
+    handlePointerLeave,
+  } = useHoverGif({ gif: project.gif, autoPlay: true })
   const isContained =
     project.imageFit === 'contain' && !project.cardImagePosition
 
   return (
     <a
+      ref={containerRef}
       href={`${import.meta.env.BASE_URL}projects/${project.slug}`}
       className={cardClasses}
       onPointerEnter={handlePointerEnter}
