@@ -43,7 +43,7 @@ export const resume = {
     {
       label: 'Software & Tools:',
       items:
-        'JGRASP, Unity, Godot, GitHub, Visual Studio, Microsoft Office, FlashPrint, Autocad, Ultimaker Cura, Blender, Wireshark, Formspree',
+        'JGRASP, Unity, Godot, GitHub, Visual Studio, Microsoft Office, FlashPrint, Autodesk Fusion, Ultimaker Cura, Blender, Wireshark, Formspree',
     },
   ],
   projectExperience: [

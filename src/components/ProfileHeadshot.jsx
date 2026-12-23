@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '../utils/assetPath.js'
-
-const HOLD_DURATION = 5000
+import { GIF_DELAY } from '../utils/useHoverGif.js'
 
 const ProfileHeadshot = ({
   sizeClasses = 'h-60 w-60 mobile:h-50 mobile:w-50',
@@ -31,7 +30,7 @@ const ProfileHeadshot = ({
         setIsPinned(true)
       }
       setShowQr(true)
-    }, HOLD_DURATION)
+    }, GIF_DELAY)
   }
 
   const reset = () => {
