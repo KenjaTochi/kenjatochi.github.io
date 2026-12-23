@@ -88,17 +88,11 @@ const AboutPage = () => {
             </p>
           </div>
 
-          <picture>
-            <source
-              srcSet={assetPath('images/3dprinter.avif')}
-              type="image/avif"
-            />
-            <img
-              src={assetPath('images/3dprinter.webp')}
-              alt="3D printing projects"
-              className="h-60 w-full rounded-2xl object-cover shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
-            />
-          </picture>
+          <img
+            src={assetPath('images/3dprinter.jpg')}
+            alt="FlashForge Adventure 3 3D printer"
+            className="h-60 w-full rounded-2xl object-cover shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
+          />
         </div>
       </div>
 
