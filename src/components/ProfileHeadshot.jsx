@@ -8,7 +8,7 @@ const ProfileHeadshot = ({
   frameClasses = '',
   imageClasses = '',
 }) => {
-  const [isActive, setIsActive] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
   const [showQr, setShowQr] = useState(false)
   const [isPinned, setIsPinned] = useState(false)
   const holdTimer = useRef(null)
@@ -24,7 +24,6 @@ const ProfileHeadshot = ({
 
   const startHold = (pinWhenShown = false) => {
     if (holdTimer.current !== null) return
-    setIsActive(true)
     holdTimer.current = setTimeout(() => {
       holdTimer.current = null
       if (pinWhenShown) {
@@ -37,18 +36,21 @@ const ProfileHeadshot = ({
 
   const reset = () => {
     clearHoldTimer()
-    setIsActive(false)
     setShowQr(false)
     setIsPinned(false)
   }
 
   const handlePointerEnter = (event) => {
-    if (event.pointerType === 'touch' || isPinned) return
+    if (event.pointerType === 'touch') return
+    setIsHovered(true)
+    if (isPinned) return
     startHold()
   }
 
   const handlePointerLeave = (event) => {
-    if (event.pointerType === 'touch' || isPinned) return
+    if (event.pointerType === 'touch') return
+    setIsHovered(false)
+    if (isPinned) return
     reset()
   }
 
@@ -85,14 +87,13 @@ const ProfileHeadshot = ({
     }
     clearHoldTimer()
     setIsPinned(true)
-    setIsActive(true)
     setShowQr(true)
   }
 
   return (
     <div
       className={`headshot relative z-1 cursor-pointer ${sizeClasses} shrink-0 perspective-[1000px] transition-transform duration-300 ease-[ease] ${
-        isActive ? 'scale-[1.15]' : ''
+        isHovered ? 'scale-[1.15]' : ''
       } ${frameClasses}`}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}

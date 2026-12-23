@@ -214,6 +214,7 @@ const projectList = [
         type: 'tutorial',
       },
     ],
+    gif: 'images/dustblade.gif',
     featured: true,
   },
   {
@@ -248,6 +249,7 @@ const projectList = [
       useful features. Although it was all visual, it gave me a lot of the
       skills I used for newer websites I helped make.`,
     ],
+    gif: 'images/shopping-website.gif',
     featured: true,
   },
   {
@@ -255,9 +257,8 @@ const projectList = [
     start: '2023-01',
     end: null,
     description: 'Designed Blender models and printed custom school projects.',
-    image: 'images/3dprinter.webp',
-    imageAvif: 'images/3dprinter.avif',
-    alt: '3D Printing Projects',
+    image: 'images/3dprinter.jpg',
+    alt: 'FlashForge Adventure 3 3D printer',
     links: [{ label: 'Website', href: 'https://cox3dprints.com/' }],
     tools: [
       'Blender',
@@ -414,9 +415,9 @@ const projectList = [
     start: '2022-12',
     end: null,
     description: 'Custom-built desktop with 64 GB RAM and 2 TB SSD.',
-    image: 'images/my-pc-setup.jpg',
+    image: 'images/my-pc-setup.avif',
     imageFit: 'contain',
-    alt: 'Custom PC build with RGB lighting and a GeForce RTX GPU',
+    alt: 'CyberPowerPC Gamer Supreme gaming PC with RGB lighting, keyboard, and mouse',
     links: [
       {
         label: 'PCPartPicker',
