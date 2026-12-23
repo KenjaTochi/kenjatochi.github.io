@@ -17,7 +17,11 @@ const ProjectCard = ({ project }) => (
         <img
           src={assetPath(project.image)}
           alt={project.alt}
-          className="h-45 w-full object-cover"
+          className={`h-45 w-full ${
+            project.imageFit === 'contain'
+              ? 'bg-field object-contain'
+              : 'object-cover'
+          }`}
         />
       </picture>
     ) : (

@@ -36,8 +36,13 @@ const ProjectMedia = ({ project }) => {
     setShowGif(false)
   }
 
-  const mediaClasses =
-    'aspect-video w-full rounded-2xl object-cover shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
+  const shadowClasses =
+    'shadow-[0_10px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)]'
+  const isContained = project.imageFit === 'contain'
+  const frameClasses = isContained
+    ? 'mx-auto aspect-[3/4] w-full max-w-md'
+    : 'aspect-video w-full'
+  const imageFitClass = isContained ? 'object-contain' : 'object-cover'
 
   // A fresh query value makes the browser restart the GIF on each hover.
   const gifSrc = project.gif
@@ -51,7 +56,7 @@ const ProjectMedia = ({ project }) => {
         muted
         playsInline
         poster={project.image ? assetPath(project.image) : undefined}
-        className={mediaClasses}
+        className={`aspect-video w-full rounded-2xl object-cover ${shadowClasses}`}
       >
         <source src={assetPath(project.video)} />
       </video>
@@ -60,7 +65,7 @@ const ProjectMedia = ({ project }) => {
 
   return (
     <div
-      className={`relative overflow-hidden bg-field ${mediaClasses}`}
+      className={`relative overflow-hidden rounded-2xl bg-field ${frameClasses} ${shadowClasses}`}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
     >
@@ -72,7 +77,7 @@ const ProjectMedia = ({ project }) => {
           <img
             src={assetPath(project.image)}
             alt={project.alt ?? project.title}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${imageFitClass}`}
           />
         </picture>
       ) : (
