@@ -16,17 +16,24 @@ const AboutPage = () => {
         <div className="grid items-center gap-8 md:grid-cols-[1.3fr_1fr]">
           <div>
             <p className="leading-[1.6] text-body">
-              Hi, I’m Ethan — a Computer Science major who enjoys exploring
-              emerging technologies and building practical solutions to
-              real-world problems. I’m especially interested in combining
-              technical skills with entrepreneurship, and I’m always looking
-              for opportunities to learn, collaborate, and grow.
+              Hi, I’m Ethan! I’m a little unusual because I have two middle
+              names, but that’s not why you’re here. I’m a Computer Science
+              major who enjoys exploring new and interesting technologies and
+              trying to build solutions to real-world problems. I’m especially
+              interested in combining my technical skills with
+              entrepreneurship, and I’m always looking for opportunities to
+              learn, collaborate, and grow.
             </p>
             <p className="mt-5 leading-[1.6] text-body">
-              This page is a longer version of the short introduction on my
-              homepage. It is placeholder copy for now: a place to share the
-              projects, classes, hobbies, and detours that have shaped how I
-              work and what I want to build next.
+              If you made it this far, you probably aren’t a recruiter. I’m 23
+              as of writing this, and this page is really supposed to show more
+              of myself. It’s a longer version of the short introduction on my
+              homepage. I built this website back in April 2025, and I had a
+              lot of fun researching other people’s designs and figuring out
+              how to make certain elements. I actually used the base splash
+              page at a recruiting event and got a full-time job offer from it.
+              I wrote my entire CSS in one file, and it took me all week and
+              about 100 commits to put it together.
             </p>
           </div>
 
@@ -43,18 +50,41 @@ const AboutPage = () => {
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div>
             <p className="leading-[1.6] text-body">
-              Filler text: My interest in technology started with curiosity
-              about how things worked and grew into a habit of taking things
-              apart, rebuilding them, and learning from the mistakes along the
-              way. What began as small experiments turned into a decision to
-              study computer science and turn that curiosity into a craft.
+              I think a lot of people sort of know they want to get into tech
+              really early, whether for the money or for the skills. I had no
+              idea what I wanted to do, and it took me until I took my first CS
+              class to know if college was right for me, let alone CS. I almost
+              gave up several times in my journey, and it gets hard, but it
+              also gets easier. I think my first mistake was not jumping into
+              CS sooner. I was scared of it, so I did the bare minimum for so
+              long that I never built real skills. It wasn’t until I got to
+              university that I realized there was so much I could do without
+              spending years of my life preparing for it. For example, this
+              website. Although this new refactor took several days, my first
+              portfolio page took me an entire day. I had made at least three
+              websites before then, so I got the hang of it (eventually). I
+              think the people who pushed me the most were my brothers. One is
+              a CS major himself, and the other is a mechanical engineer (who
+              is basically a CS major).
             </p>
             <p className="mt-5 leading-[1.6] text-body">
-              Filler text: Along the way I have picked up a mix of software and
-              hardware experience — from web apps and games to 3D printing and
-              tinkering with electronics. I like projects that combine creative
-              problem solving with practical results, and I enjoy the process
-              of turning a rough idea into something people can actually use.
+              Along the way to becoming more comfortable with CS, I thought I
+              should develop my other hobbies into skills. I started with 3D
+              printing. I bought an Ender 3 V2 and went to town printing
+              objects I could find online, with the intent to make a business.
+              Although that is a story for another day, I learned a lot of
+              entrepreneurial skills. Flying drones was something I did in
+              high school, and I told myself I would continue. It gives me a
+              chance to see the world from a new perspective and meet cool
+              people. I think one of the coolest things I have done was
+              soldering my own calculator.
+            </p>
+            <p className="mt-5 leading-[1.6] text-body">
+              I have picked up a mix of software and hardware experience — from
+              web apps and games to 3D printing and tinkering with electronics.
+              I like projects that combine creative problem solving with
+              practical results, and I enjoy the process of turning a rough
+              idea into something people can actually use.
             </p>
           </div>
 
@@ -89,18 +119,22 @@ const AboutPage = () => {
 
           <div>
             <p className="leading-[1.6] text-body">
-              Filler text: When I am not at a computer, I am usually flying
-              drones, designing parts to print, or finding a reason to take a
-              project one step further than planned. I enjoy work that gives
-              me a chance to step away from a screen and then bring what I
-              learned back to the next build.
+              Although my major is CS, I do like to take a break from the
+              screen. I have run a 4k (although not a very good one), and I
+              have traveled to certain parts of the world like the Dominican
+              Republic and the Bahamas. Maybe one day I’ll go to Japan too. I
+              still want to do a lot, and this page is supposed to express
+              that.
             </p>
             <p className="mt-5 leading-[1.6] text-body">
-              Filler text: I care about curiosity, clear communication, and
-              staying a student even after a project ships. The best teams I
-              have worked with were the ones that traded ideas openly,
+              I care about curiosity, clear communication, and staying a
+              student even after a project or class is finished. The best
+              teams I have worked with were the ones that traded ideas openly,
               welcomed questions, and were willing to try a different approach
-              when something did not work.
+              when something did not work. Although I think everyone has had
+              their fair share of the other side, it’s really important to make
+              connections whenever and wherever you can. It’s wild how small
+              the world really is.
             </p>
           </div>
         </div>
@@ -109,10 +143,10 @@ const AboutPage = () => {
       <div className="mx-auto mt-14 max-w-175 px-4 pb-4 text-center">
         <h2 className={subheadingClasses}>What’s Next</h2>
         <p className="leading-[1.6] text-body">
-          Filler text: Right now I’m looking for opportunities to keep building
-          useful things, collaborate with people who care about their craft,
-          and explore where software, entrepreneurship, and hands-on making
-          intersect.
+          Right now I am busy working on my master’s, but I am still looking
+          for opportunities to keep building useful things, collaborating with
+          people who care about their craft, and exploring where software,
+          entrepreneurship, and hands-on making intersect.
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-4">
