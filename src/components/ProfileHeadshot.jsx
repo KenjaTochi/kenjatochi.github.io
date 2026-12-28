@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '../utils/assetPath.js'
-import { GIF_DELAY } from '../utils/useHoverGif.js'
+
+const QR_HOLD_DELAY = 4000
 
 const ProfileHeadshot = ({
   sizeClasses = 'h-60 w-60 mobile:h-50 mobile:w-50',
@@ -30,7 +31,7 @@ const ProfileHeadshot = ({
         setIsPinned(true)
       }
       setShowQr(true)
-    }, GIF_DELAY)
+    }, QR_HOLD_DELAY)
   }
 
   const reset = () => {
@@ -135,6 +136,34 @@ const ProfileHeadshot = ({
           />
         </div>
       </div>
+
+      {!showQr && (
+        <div
+          className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-full bg-black/35 transition-opacity duration-200 focus-within:opacity-100 ${
+            isHovered ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <a
+            href={assetPath('Ethan-HR-Cox-Resume.pdf')}
+            download="Ethan-HR-Cox-Resume.pdf"
+            type="application/pdf"
+            aria-label="Download resume (PDF)"
+            onClick={(event) => event.stopPropagation()}
+            onPointerDown={(event) => event.stopPropagation()}
+            className={`flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-[0.8rem] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.25)] transition-all duration-200 hover:bg-secondary focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+              isHovered
+                ? 'pointer-events-auto translate-y-0 opacity-100'
+                : 'pointer-events-none translate-y-1 opacity-0'
+            }`}
+          >
+            <i
+              className="bx bx-download text-[1rem] leading-none"
+              aria-hidden="true"
+            />
+            Resume
+          </a>
+        </div>
+      )}
     </div>
   )
 }
