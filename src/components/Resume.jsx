@@ -65,8 +65,8 @@ const Resume = () => {
       <div className="mx-auto max-w-200 px-4">
         <div className="mb-5 flex justify-center">
           <a
-            href={assetPath('Ethan-Cox-Resume.pdf')}
-            download="Ethan-Cox-Resume.pdf"
+            href={assetPath('Ethan-HR-Cox-Resume.pdf')}
+            download="Ethan-HR-Cox-Resume.pdf"
             type="application/pdf"
             className="button inline-flex items-center gap-2 text-[0.938rem] md:text-[1rem]"
           >

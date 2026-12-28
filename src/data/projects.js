@@ -23,7 +23,11 @@ const projectList = [
         label: 'GitHub',
         href: 'https://github.com/KenjaTochi/kenjatochi.github.io',
       },
-      { label: 'Website', href: 'https://kenjatochi.github.io/' },
+      {
+        label: 'Website',
+        href: 'https://kenjatochi.github.io/',
+        icon: 'face',
+      },
     ],
     tools: ['GitHub', 'HTML', 'CSS', 'Tailwind', 'React', 'Vite', 'OpenCode'],
     overview: [
@@ -231,6 +235,11 @@ const projectList = [
         label: 'GitHub',
         href: 'https://github.com/KenjaTochi/Shopping-Website-Demo',
       },
+      {
+        label: 'Web Demo',
+        href: 'https://kenjatochi.github.io/Shopping-Website-Demo/',
+        icon: 'trophy',
+      },
     ],
     tools: ['Node', 'HTML', 'CSS'],
     overview: [
@@ -262,14 +271,16 @@ const projectList = [
     imageFit: 'contain',
     alt: 'FlashForge Adventure 3 3D printer',
     links: [
-      { label: 'Website', href: 'https://cox3dprints.com/' },
+      { label: 'Website', href: 'https://cox3dprints.com/', icon: 'printer' },
       {
         label: 'FlashForge Adventurer 3',
         href: 'https://flashforge-au.com/products/adventurer-3',
+        icon: 'printer',
       },
       {
         label: 'Creality Ender 3 V2',
         href: 'https://store.creality.com/products/ender-3-v2-3d-printer',
+        icon: 'printer',
       },
     ],
     tools: [
@@ -325,18 +336,22 @@ const projectList = [
       {
         label: 'Contixo F22',
         href: 'https://contixodrones.com/products/contixo-f22-fpv-drone-with-camera',
+        icon: 'drone',
       },
       {
         label: 'Drone Pilot Ground School',
         href: 'https://www.dronepilotgroundschool.com/',
+        icon: 'drone',
       },
       {
         label: 'FAA Links',
         href: 'https://www.faa.gov/uas',
+        icon: 'drone',
       },
       {
         label: 'Part 107',
         href: 'https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot',
+        icon: 'drone',
       },
     ],
     tools: ['Drone', 'Flying'],
@@ -382,6 +397,8 @@ const projectList = [
       },
       {
         label: 'GitHub (Coming Soon)',
+        icon: 'github',
+        pending: true,
       },
     ],
     tools: ['Unity', 'Free Assets', 'Demo'],
@@ -444,6 +461,8 @@ const projectList = [
       },
       {
         label: 'GitHub (Coming Soon)',
+        icon: 'github',
+        pending: true,
       },
     ],
     tools: ['Unity', 'Run', 'Demo'],
@@ -483,6 +502,7 @@ const projectList = [
       {
         label: 'PCPartPicker',
         href: 'https://pcpartpicker.com/user/KenjaTochi/saved/#view=jDGrMp',
+        icon: 'laptop',
       },
     ],
     tools: ['PCPartPicker', 'Newegg', 'Best Buy', 'Amazon', 'B&H'],
@@ -522,7 +542,11 @@ const projectList = [
     alt: 'Calculator kit parts laid out before assembly',
     cardImagePosition: 'center top',
     links: [
-      { label: 'Product', href: 'https://www.amazon.com/dp/B0CT5N73HK' },
+      {
+        label: 'Product',
+        href: 'https://www.amazon.com/dp/B0CT5N73HK',
+        icon: 'amazon',
+      },
     ],
     tools: ['Calculator', 'Soldering', 'DIY Electronics'],
     overview: [
@@ -558,7 +582,7 @@ const projectList = [
     imageFit: 'contain',
     alt: 'SGSC logo charm keychain',
     cardImagePosition: 'center 44%',
-    links: [{ label: 'Cox 3D Prints', href: 'https://cox3dprints.com/' }],
+    links: [{ label: 'Cox 3D Prints', href: 'https://cox3dprints.com/', icon: 'printer', }],
     tools: ['Blender', '3D Printing'],
     overview: [
       `I wanted to make a marketable project, so this falls under Cox 3D
@@ -650,6 +674,40 @@ const projectList = [
       our work.`,
     ],
     gif: 'images/lattis.gif',
+  },
+  {
+    title: 'ACM GSU Website',
+    start: '2025-08',
+    end: '2026-04',
+    description:
+      'Homepage for Georgia Southern’s ACM chapter with events, resources, and a contact form.',
+    image: 'images/acm-website.png',
+    alt: 'ACM GSU Website homepage',
+    links: [
+      { label: 'Website', href: 'https://acm-gsu.github.io/', icon: 'acm' },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/ACM-GSU/acm-gsu.github.io',
+      },
+    ],
+    tools: ['HTML', 'CSS', 'JavaScript', 'Formspree'],
+    overview: [
+      `The ACM GSU Website is the homepage for the Georgia Southern University
+      chapter of the Association for Computing Machinery. It is a static site
+      built with HTML, CSS, and JavaScript that introduces the club, shares
+      events and resources, and gives students a way to get involved.`,
+      `I worked on this project with Hamza, Raydyce, and other ACM members.`,
+    ],
+    challenges: [
+      `We only hosted ACM Web Builders about once a month, and the sessions
+      were fairly free-form. Because of that, progress on the site was slow and
+      the codebase was hard to maintain.`,
+    ],
+    outcome: [
+      `We published the site on GitHub Pages to showcase our members and events,
+      share resources, link our socials and communities, and let visitors reach
+      out through a Formspree contact form.`,
+    ],
   },
 ]
 

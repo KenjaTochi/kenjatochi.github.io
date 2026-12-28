@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import BusinessCard from './BusinessCard.jsx'
 import SectionTitle, { sectionClasses } from './SectionTitle.jsx'
 
 const socialLinks = [
@@ -83,54 +84,58 @@ const Contact = ({ title = 'Contact Me', intro = '' }) => {
         ))}
       </div>
 
-      <div className="mx-auto grid w-full max-w-5xl grid-cols-[100%] gap-x-8 px-4 md:justify-items-center">
-        <form
-          action="https://formspree.io/f/maqdobll"
-          method="POST"
-          id="contact-form"
-          onSubmit={handleSubmit}
-          className="flex w-full flex-wrap md:w-90"
-        >
-          <input
-            type="text"
-            name="name"
-            placeholder="Name"
-            className={inputClasses}
-            required
-          />
+      <div className="mx-auto flex w-full flex-col items-center gap-y-10 px-4">
+        <BusinessCard />
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            className={inputClasses}
-            required
-          />
-
-          <textarea
-            name="message"
-            placeholder="Message"
-            rows="8"
-            className={inputClasses}
-            required
-          />
-
-          <button
-            type="submit"
-            className="button ml-auto block shrink-0 grow basis-12.5 cursor-pointer appearance-auto border-0 text-[0.938rem] outline-none md:text-[1rem]"
+        <div className="flex w-full max-w-90 flex-col">
+          <form
+            action="https://formspree.io/f/maqdobll"
+            method="POST"
+            id="contact-form"
+            onSubmit={handleSubmit}
+            className="flex w-full flex-wrap"
           >
-            Submit
-          </button>
-        </form>
+            <input
+              type="text"
+              name="name"
+              placeholder="Name"
+              className={inputClasses}
+              required
+            />
 
-        <p
-          id="form-status"
-          className={`mt-3.75 font-semibold text-accent ${
-            showStatus ? 'block' : 'hidden'
-          }`}
-        >
-          Message sent successfully!
-        </p>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              className={inputClasses}
+              required
+            />
+
+            <textarea
+              name="message"
+              placeholder="Message"
+              rows="8"
+              className={inputClasses}
+              required
+            />
+
+            <button
+              type="submit"
+              className="button ml-auto block shrink-0 grow basis-12.5 cursor-pointer appearance-auto border-0 text-[0.938rem] outline-none md:text-[1rem]"
+            >
+              Submit
+            </button>
+          </form>
+
+          <p
+            id="form-status"
+            className={`mt-3.75 font-semibold text-accent ${
+              showStatus ? 'block' : 'hidden'
+            }`}
+          >
+            Message sent successfully!
+          </p>
+        </div>
       </div>
     </section>
   )

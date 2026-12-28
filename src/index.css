@@ -166,6 +166,17 @@
     outline-offset: 4px;
   }
 
+  /* Contact-section business card; JS tilts it toward the cursor. */
+  .business-card {
+    background:
+      radial-gradient(
+        circle at 100% 0%,
+        rgba(255, 255, 255, 0.16),
+        transparent 42%
+      ),
+      linear-gradient(135deg, var(--theme-primary), #00464a);
+  }
+
   /* Keep press-and-hold on the headshot from selecting or opening touch callouts. */
   .headshot {
     -webkit-touch-callout: none;
