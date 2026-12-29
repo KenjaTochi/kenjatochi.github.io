@@ -5,6 +5,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Wait for eslint-plugin-react and eslint-plugin-jsx-a11y
+      # to support ESLint 10 before accepting major updates.
+      - dependency-name: "eslint"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "@eslint/js"
+        update-types:
+          - "version-update:semver-major"
     groups:
       npm-dependencies:
         patterns:
