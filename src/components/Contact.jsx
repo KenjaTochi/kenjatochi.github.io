@@ -98,6 +98,7 @@ const Contact = ({ title = 'Contact Me', intro = '' }) => {
             <input
               type="text"
               name="name"
+              aria-label="Name"
               placeholder="Name"
               className={inputClasses}
               required
@@ -106,6 +107,7 @@ const Contact = ({ title = 'Contact Me', intro = '' }) => {
             <input
               type="email"
               name="email"
+              aria-label="Email"
               placeholder="Email"
               className={inputClasses}
               required
@@ -113,6 +115,7 @@ const Contact = ({ title = 'Contact Me', intro = '' }) => {
 
             <textarea
               name="message"
+              aria-label="Message"
               placeholder="Message"
               rows="8"
               className={inputClasses}
