@@ -1,12 +1,20 @@
 // Site release history, newest first. Keep package.json in sync with the top entry.
 export const versions = [
   {
+    version: '2.3.0',
+    date: '2026-12-29',
+    title: 'SEO, Tooling & Maintenance',
+    summary:
+      'Added sitemap and robots.txt for search engines, set up ESLint, Prettier, CI, and Dependabot, and updated Vite and its React plugin.',
+    commit: '7af0aa0',
+  },
+  {
     version: '2.2.0',
     date: '2026-12-28',
     title: 'Notable Skills',
     summary:
       'Added a Notable Skills row to the About Me section with icons for the languages listed on the resume.',
-    commit: '22fbef0',
+    commit: '081a93a',
   },
   {
     version: '2.1.0',
@@ -14,14 +22,14 @@ export const versions = [
     title: 'Business Card & ACM Project',
     summary:
       'Added the contact business card, the ACM GSU Website project, custom link icons, and the headshot resume download.',
-    commit: '7f51e08',
+    commit: '3891935',
   },
   {
     version: '2.0.1',
     date: '2026-12-28',
     title: 'MIT License',
     summary: 'Released the portfolio source under the MIT License.',
-    commit: '251ac90',
+    commit: '140e4a3',
   },
   {
     version: '2.0.0',
@@ -29,7 +37,7 @@ export const versions = [
     title: 'React Rewrite',
     summary:
       'Replaced the original static site with a React, Vite, and Tailwind CSS rewrite featuring project pages, themes, quotes, resume, and the QR headshot.',
-    commit: '8a36ede',
+    commit: '29a8012',
   },
   {
     version: '1.0.0',
@@ -37,7 +45,7 @@ export const versions = [
     title: 'Static Portfolio',
     summary:
       'Final release of the original HTML/CSS portfolio before the React rewrite.',
-    commit: '450406d',
+    commit: '212b829',
   },
   {
     version: '0.2.0',
