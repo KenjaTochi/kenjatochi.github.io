@@ -36,7 +36,7 @@ jobs:
       - name: Add route fallbacks
         run: |
           cp dist/index.html dist/404.html
-          for route in about projects contact resume quotes; do
+          for route in about projects contact resume quotes versions; do
             mkdir -p "dist/$route"
             cp dist/index.html "dist/$route/index.html"
           done

@@ -10,10 +10,11 @@ import Contact from './components/Contact.jsx'
 import ContactPage from './components/ContactPage.jsx'
 import Quotes from './components/Quotes.jsx'
 import Resume from './components/Resume.jsx'
+import Versions from './components/Versions.jsx'
 import NotFound from './components/NotFound.jsx'
 import Footer from './components/Footer.jsx'
 
-const pageRoutes = ['about', 'projects', 'contact', 'quotes', 'resume']
+const pageRoutes = ['about', 'projects', 'contact', 'quotes', 'resume', 'versions']
 
 const getRoute = () => {
   const { pathname } = window.location
@@ -70,6 +71,7 @@ const App = () => {
         {page === 'contact' && <ContactPage />}
         {page === 'quotes' && <Quotes />}
         {page === 'resume' && <Resume />}
+        {page === 'versions' && <Versions />}
         {page === 'not-found' && <NotFound />}
       </main>
 
