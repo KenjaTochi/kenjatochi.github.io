@@ -14,7 +14,14 @@ import Versions from './components/Versions.jsx'
 import NotFound from './components/NotFound.jsx'
 import Footer from './components/Footer.jsx'
 
-const pageRoutes = ['about', 'projects', 'contact', 'quotes', 'resume', 'versions']
+const pageRoutes = [
+  'about',
+  'projects',
+  'contact',
+  'quotes',
+  'resume',
+  'versions',
+]
 
 const getRoute = () => {
   const { pathname } = window.location
@@ -33,9 +40,7 @@ const getRoute = () => {
   )
   if (route) return { page: route }
 
-  const projectPath = pathname
-    .replace(/\/index\.html$/, '')
-    .replace(/\/+$/, '')
+  const projectPath = pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '')
   const projectPrefix = `${basePath}/projects/`
   if (projectPath.startsWith(projectPrefix)) {
     const slug = projectPath.slice(projectPrefix.length)
