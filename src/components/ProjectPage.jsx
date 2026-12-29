@@ -90,39 +90,41 @@ const ProjectPage = ({ slug }) => {
       </p>
 
       <div className="mb-10 flex flex-wrap justify-center gap-4 px-4">
-        {hasLinks ? (
-          project.links.map((link) =>
-            link.pending ? (
-              <span
-                key={link.label}
-                aria-disabled="true"
-                className="button pointer-events-none inline-flex cursor-default items-center gap-2 opacity-60"
-              >
-                <LinkIcon type={link.icon ?? 'link'} />
-                {link.label}
-              </span>
-            ) : (
+        {hasLinks
+          ? project.links.map((link) =>
+              link.pending ? (
+                <span
+                  key={link.label}
+                  aria-disabled="true"
+                  className="button pointer-events-none inline-flex cursor-default items-center gap-2 opacity-60"
+                >
+                  <LinkIcon type={link.icon ?? 'link'} />
+                  {link.label}
+                </span>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button inline-flex items-center gap-2"
+                >
+                  <LinkIcon
+                    type={link.icon ?? getLinkIcon(link.href, 'globe')}
+                  />
+                  {link.label}
+                </a>
+              ),
+            )
+          : fallbackLinks.map((link) => (
               <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button inline-flex items-center gap-2"
+                key={link.label}
+                href={`${base}${link.path}`}
+                className="button"
               >
-                <LinkIcon
-                  type={link.icon ?? getLinkIcon(link.href, 'globe')}
-                />
                 {link.label}
               </a>
-            ),
-          )
-        ) : (
-          fallbackLinks.map((link) => (
-            <a key={link.label} href={`${base}${link.path}`} className="button">
-              {link.label}
-            </a>
-          ))
-        )}
+            ))}
       </div>
 
       <div className="mx-auto w-full max-w-5xl px-4">

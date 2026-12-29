@@ -28,8 +28,7 @@ const About = () => (
         “Sometimes you don’t know when you’re taking the first step through a
         door until you’re already inside.”
         <br />
-        <br />
-        — Ann Voskamp
+        <br />— Ann Voskamp
       </p>
 
       <div className="mt-8">

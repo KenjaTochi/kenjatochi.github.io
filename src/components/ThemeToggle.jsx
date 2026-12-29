@@ -36,7 +36,8 @@ const ThemeToggle = () => {
 
   // Follow device theme changes until the visitor picks a theme manually.
   useEffect(() => {
-    if (manualOverride.current || typeof window.matchMedia !== 'function') return
+    if (manualOverride.current || typeof window.matchMedia !== 'function')
+      return
 
     const dark = window.matchMedia('(prefers-color-scheme: dark)')
     const light = window.matchMedia('(prefers-color-scheme: light)')

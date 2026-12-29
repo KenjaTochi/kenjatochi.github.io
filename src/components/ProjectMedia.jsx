@@ -21,6 +21,7 @@ const ProjectMedia = ({ project }) => {
         controls
         muted
         playsInline
+        aria-label={project.alt ?? project.title}
         poster={project.image ? assetPath(project.image) : undefined}
         className={`aspect-video w-full rounded-2xl object-cover ${shadowClasses}`}
       >
