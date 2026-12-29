@@ -562,9 +562,7 @@ const projectList = [
       `It probably took 6 hours, and I did one part wrong, so it doesn’t turn on
       if it’s enclosed; it has to stay exposed to work.`,
     ],
-    outcome: [
-      `I was one of the few who came out with a working calculator.`,
-    ],
+    outcome: [`I was one of the few who came out with a working calculator.`],
     resources: [
       {
         label: 'How To Video',
@@ -582,7 +580,13 @@ const projectList = [
     imageFit: 'contain',
     alt: 'SGSC logo charm keychain',
     cardImagePosition: 'center 44%',
-    links: [{ label: 'Cox 3D Prints', href: 'https://cox3dprints.com/', icon: 'printer', }],
+    links: [
+      {
+        label: 'Cox 3D Prints',
+        href: 'https://cox3dprints.com/',
+        icon: 'printer',
+      },
+    ],
     tools: ['Blender', '3D Printing'],
     overview: [
       `I wanted to make a marketable project, so this falls under Cox 3D

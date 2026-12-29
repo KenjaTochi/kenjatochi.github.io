@@ -61,11 +61,7 @@ const ProfileHeadshot = ({
   }
 
   const handlePointerUp = (event) => {
-    if (
-      event.pointerType === 'mouse' ||
-      showQr ||
-      suppressClick.current
-    ) {
+    if (event.pointerType === 'mouse' || showQr || suppressClick.current) {
       return
     }
     reset()
@@ -90,9 +86,20 @@ const ProfileHeadshot = ({
     setShowQr(true)
   }
 
+  const handleKeyDown = (event) => {
+    if (event.target !== event.currentTarget) return
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    handleClick()
+  }
+
   return (
     <div
-      className={`headshot relative z-1 cursor-pointer ${sizeClasses} shrink-0 perspective-[1000px] transition-transform duration-300 ease-[ease] ${
+      role="button"
+      tabIndex={0}
+      aria-label="Toggle profile QR code"
+      aria-pressed={showQr}
+      className={`headshot relative z-1 cursor-pointer ${sizeClasses} shrink-0 perspective-[1000px] transition-transform duration-300 ease-[ease] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
         isHovered ? 'scale-[1.15]' : ''
       } ${frameClasses}`}
       onPointerEnter={handlePointerEnter}
@@ -101,6 +108,7 @@ const ProfileHeadshot = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
       onContextMenu={(event) => event.preventDefault()}
     >
       <div
@@ -108,10 +116,7 @@ const ProfileHeadshot = ({
           showQr ? 'transform-[rotateY(180deg)]' : ''
         }`}
       >
-        <picture
-          className="absolute inset-0 block h-full w-full rounded-full backface-hidden"
-          aria-hidden={showQr ? 'true' : undefined}
-        >
+        <picture className="absolute inset-0 block h-full w-full rounded-full backface-hidden">
           <source
             srcSet={assetPath('images/portfolio.avif')}
             type="image/avif"
@@ -119,6 +124,7 @@ const ProfileHeadshot = ({
           <img
             src={assetPath('images/portfolio.webp')}
             alt="Ethan Cox"
+            aria-hidden={showQr ? 'true' : undefined}
             draggable={false}
             className={`h-full w-full rounded-full object-cover ${imageClasses}`}
           />

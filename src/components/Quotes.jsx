@@ -34,7 +34,9 @@ const Quotes = () => {
 
           <button
             type="button"
-            onClick={() => setQuoteIndex((current) => randomQuoteIndex(current))}
+            onClick={() =>
+              setQuoteIndex((current) => randomQuoteIndex(current))
+            }
             className="button mt-10 cursor-pointer appearance-auto border-0 text-[0.938rem] outline-none md:text-[1rem]"
           >
             Another Quote

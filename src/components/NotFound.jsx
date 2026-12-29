@@ -1,5 +1,7 @@
 import ProfileHeadshot from './ProfileHeadshot.jsx'
 
+const homeHref = import.meta.env.BASE_URL
+
 const NotFound = () => (
   <section
     id="home"
@@ -12,11 +14,11 @@ const NotFound = () => (
         <span className="text-accent">Page not found</span>
       </h1>
       <p className="mb-6 text-body">
-        Error 404 — the page you’re looking for doesn’t exist or may have
-        moved. Let’s get you back to the portfolio.
+        Error 404 — the page you’re looking for doesn’t exist or may have moved.
+        Let’s get you back to the portfolio.
       </p>
 
-      <a href={import.meta.env.BASE_URL} className="button inline-block">
+      <a href={homeHref} className="button inline-block">
         Back to Home
       </a>
     </div>

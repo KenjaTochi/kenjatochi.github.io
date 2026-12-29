@@ -1,5 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+@import 'tailwindcss';
 
 /*
  * Global color palette. Change the tokens here to recolor the whole site;
@@ -44,7 +44,7 @@
 }
 
 @theme inline {
-  --font-poppins: "Poppins", sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
   --color-primary: var(--theme-primary);
   --color-secondary: var(--theme-secondary);
   --color-surface: var(--theme-surface);
@@ -83,7 +83,7 @@
     margin: 0;
     background-color: var(--theme-surface);
     color: var(--theme-secondary);
-    font-family: "Poppins", sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 0.938rem;
   }
 

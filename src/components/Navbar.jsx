@@ -214,9 +214,7 @@ const Navbar = ({ page = 'home' }) => {
                 href={base}
                 {...brandHoldProps}
                 className={`select-none justify-self-start text-secondary [-webkit-touch-callout:none] ${
-                  isSecret
-                    ? 'text-[clamp(0.65rem,3.2vw,0.938rem)]'
-                    : ''
+                  isSecret ? 'text-[clamp(0.65rem,3.2vw,0.938rem)]' : ''
                 }`}
               >
                 {brand}
@@ -252,9 +250,7 @@ const Navbar = ({ page = 'home' }) => {
                     <li key={item.page} className="mb-0 ml-12">
                       <a
                         href={getHref(item)}
-                        aria-current={
-                          isActivePage(item) ? 'page' : undefined
-                        }
+                        aria-current={isActivePage(item) ? 'page' : undefined}
                         className={getLinkClasses(item)}
                       >
                         {item.label}

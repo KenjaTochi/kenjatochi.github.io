@@ -8,9 +8,14 @@ Requires Node.js 22.12+.
 
 ```bash
 npm install
-npm run dev      # start the local dev server
-npm run build    # production build into dist/
-npm run preview  # preview the production build locally
+npm run dev          # start the local dev server
+npm run build        # production build into dist/
+npm run preview      # preview the production build locally
+npm run lint         # check code with ESLint
+npm run lint:fix     # auto-fix lint issues where possible
+npm run format       # format with Prettier
+npm run format:check # check formatting without changing files
+npm run check        # run lint and a production build
 ```
 
 ## Project structure
@@ -41,6 +46,14 @@ To cut a new release:
 2. Update `version` in `package.json` and `package-lock.json` (for example, `npm version minor --no-git-tag-version`).
 3. Commit the changes, then tag the commit: `git tag -a vX.Y.Z -m "vX.Y.Z"`.
 4. Push the commit and tag: `git push && git push --tags`.
+
+## Code quality and automation
+
+- **ESLint** (`eslint.config.mjs`) checks JavaScript, React hooks, and accessibility rules.
+- **Prettier** (`.prettierrc.json`) standardizes formatting.
+- **CI** (`.github/workflows/ci.yml`) runs on pull requests and pushes to `main`: `npm ci`, `npm run lint`, and `npm run build`.
+- **Dependabot** (`.github/dependabot.yml`) opens weekly grouped pull requests for npm and GitHub Actions updates.
+- **Branch protection** on `main` requires the `Lint and build` CI check and blocks force pushes and deletions. To also require every change to go through a pull request, enable **Require a pull request before merging** in **Settings → Branches**.
 
 ## Deployment (GitHub Pages)
 

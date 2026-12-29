@@ -11,7 +11,10 @@
     <link rel="canonical" href="https://kenjatochi.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ethan H.R. Cox" />
-    <meta property="og:title" content="Ethan Cox | Computer Scientist and Student" />
+    <meta
+      property="og:title"
+      content="Ethan Cox | Computer Scientist and Student"
+    />
     <meta
       property="og:description"
       content="Ethan H.R. Cox is a computer science student and developer. Explore his projects, experience, resume, and contact information."
@@ -29,7 +32,10 @@
       content="Dark-mode home page of Ethan H.R. Cox's portfolio website"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ethan Cox | Computer Scientist and Student" />
+    <meta
+      name="twitter:title"
+      content="Ethan Cox | Computer Scientist and Student"
+    />
     <meta
       name="twitter:description"
       content="Ethan H.R. Cox is a computer science student and developer. Explore his projects, experience, resume, and contact information."
@@ -54,13 +60,21 @@
               : null
           const dark = mq('(prefers-color-scheme: dark)')
           const light = mq('(prefers-color-scheme: light)')
-          theme = dark && dark.matches ? 'dark' : light && light.matches ? 'light' : 'dark'
+          theme =
+            dark && dark.matches
+              ? 'dark'
+              : light && light.matches
+                ? 'light'
+                : 'dark'
         }
         root.classList.toggle('dark', theme === 'dark')
       })()
     </script>
     <link rel="icon" type="image/jpeg" href="%BASE_URL%images/favicon.jpg" />
-    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>
