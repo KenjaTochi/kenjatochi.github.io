@@ -15,7 +15,7 @@ const Versions = () => (
 
     <p className="mx-auto mb-10 max-w-175 px-4 text-center leading-[1.6] text-body">
       The site follows semantic versioning (major.minor.patch). Each release
-      links to the commit it was tagged from.
+      links to a commit from that release.
     </p>
 
     <ol className="mx-auto max-w-175 space-y-4 px-4">

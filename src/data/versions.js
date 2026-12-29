@@ -1,6 +1,14 @@
 // Site release history, newest first. Keep package.json in sync with the top entry.
 export const versions = [
   {
+    version: '2.3.0',
+    date: '2026-12-29',
+    title: 'SEO, Tooling & Maintenance',
+    summary:
+      'Added sitemap and robots.txt for search engines, set up ESLint, Prettier, CI, and Dependabot, and updated Vite and its React plugin.',
+    commit: '8f4ffe1',
+  },
+  {
     version: '2.2.0',
     date: '2026-12-28',
     title: 'Notable Skills',
